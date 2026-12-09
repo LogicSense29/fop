@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festival of Praise Vienna — A heart full of thanksgiving</title>
+<meta name="description" content="Festival of Praise Vienna (#FOPVienna): a quarterly gospel and praise music gathering. Next edition: 26 December 2026. Everyone in Vienna is welcome.">
+<meta name="theme-color" content="#0d0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0a09;
+    --bg-2:#16100e;
+    --card:#1d1512;
+    --line:rgba(255,235,210,.12);
+    --text:#f6ece0;
+    --muted:#c2b1a2;
+    --ember:#f0502f;      /* from the logo disc */
+    --gold:#e2ae4e;       /* from the trumpet */
+    --radius:18px;
+    --pad:clamp(1.25rem,5vw,3rem);
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:clamp(1rem,.96rem + .2vw,1.125rem);line-height:1.65;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.01em}
+  .script{font-family:"Pinyon Script",cursive;color:var(--gold);font-weight:400}
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;margin-bottom:1rem;
+  }
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:linear-gradient(to bottom,rgba(13,10,9,.9),rgba(13,10,9,0));
+    backdrop-filter:blur(6px);
+  }
+  header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:.75rem;gap:1rem}
+  header img{height:40px;width:auto;border-radius:6px}
+  nav{display:flex;align-items:center;gap:1.75rem}
+  nav a.link{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500}
+  nav a.link:hover{color:var(--text)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    min-height:48px;padding:.75rem 1.5rem;border-radius:999px;
+    background:var(--ember);color:#fff;font-weight:600;text-decoration:none;font-size:.95rem;
+    border:1px solid transparent;transition:transform .2s,background .2s;
+  }
+  .btn:hover{background:#ff6140;transform:translateY(-2px)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--gold);background:rgba(226,174,78,.08)}
+  @media(max-width:720px){nav a.link{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh;display:grid;align-items:center;position:relative;isolation:isolate;
+    padding:7rem 0 4rem;text-align:center;
+  }
+  .hero::before{ /* warm stage light */
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(60% 50% at 50% 0%,rgba(240,80,47,.38),transparent 70%),
+      radial-gradient(40% 40% at 15% 85%,rgba(226,174,78,.18),transparent 70%),
+      radial-gradient(40% 40% at 90% 70%,rgba(110,60,160,.2),transparent 70%);
+  }
+  .hero .logo{width:min(440px,78vw);margin:0 auto 2rem;mix-blend-mode:lighten}
+  .hero h1{font-size:clamp(2.4rem,7.5vw,5.2rem);max-width:15ch;margin:0 auto 1.25rem}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.lede{color:var(--muted);max-width:46ch;margin:0 auto 2rem}
+  .cta{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+  .scroll-cue{margin-top:3rem;color:var(--muted);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+  .scroll-cue span{display:block;width:1px;height:42px;background:linear-gradient(var(--gold),transparent);margin:.75rem auto 0}
+
+  /* ---------- chapters ---------- */
+  section{padding-block:clamp(4rem,10vw,8rem)}
+  .chapter-no{font-family:Fraunces,serif;color:var(--ember);font-size:.95rem;margin-bottom:.5rem}
+  h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:1.5rem;max-width:18ch}
+  .prose{max-width:60ch;color:var(--muted)}
+  .prose p+p{margin-top:1.1rem}
+  .prose strong{color:var(--text);font-weight:600}
+
+  .split{display:grid;gap:clamp(2rem,6vw,5rem);grid-template-columns:1fr 1fr;align-items:center}
+  @media(max-width:820px){.split{grid-template-columns:1fr}}
+
+  /* placeholder media */
+  .ph{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    background:
+      linear-gradient(135deg,rgba(240,80,47,.18),rgba(226,174,78,.08) 50%,rgba(110,60,160,.2)),
+      var(--card);
+    border:1px dashed rgba(226,174,78,.4);
+    display:grid;place-items:center;text-align:center;color:var(--muted);
+    font-size:.85rem;padding:1rem;min-height:220px;
+  }
+  .ph svg{width:44px;height:44px;margin:0 auto .5rem;stroke:var(--gold);fill:none;stroke-width:1.5}
+  .ph b{display:block;color:var(--text);font-weight:600}
+  .r-video{aspect-ratio:16/9}
+  .r-photo{aspect-ratio:4/5}
+  .r-wide{aspect-ratio:3/2}
+
+  /* the night */
+  .night{background:var(--bg-2);border-block:1px solid var(--line)}
+  .beats{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr);margin-top:3rem}
+  @media(max-width:820px){.beats{grid-template-columns:1fr}}
+  .beat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.75rem}
+  .beat .n{font-family:Fraunces,serif;font-size:2.2rem;color:var(--ember);line-height:1}
+  .beat h3{font-size:1.5rem;margin:.75rem 0 .5rem}
+  .beat p{color:var(--muted);font-size:.97rem}
+
+  /* voices */
+  .voices{display:grid;gap:1.25rem;grid-template-columns:repeat(3,1fr);margin-top:3rem}
+  .voice .ph{aspect-ratio:4/5;margin-bottom:1rem}
+  @media(max-width:720px){
+    .voices{grid-template-columns:1fr;max-width:380px;margin-inline:auto}
+    .voice .ph{aspect-ratio:1/1}
+  }
+  .voice h3{font-size:1.35rem}
+  .voice p{color:var(--muted);font-size:.92rem}
+  .note{margin-top:1.5rem;color:var(--muted);font-size:.9rem}
+
+  /* milestone */
+  .milestone{text-align:center;position:relative;isolation:isolate}
+  .milestone::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:radial-gradient(50% 60% at 50% 50%,rgba(226,174,78,.14),transparent 70%);
+  }
+  .big{font-family:Fraunces,serif;font-size:clamp(5rem,20vw,11rem);line-height:.9;color:var(--gold)}
+  .milestone h2{margin-inline:auto;max-width:20ch}
+  .milestone .prose{margin-inline:auto}
+
+  /* quote */
+  blockquote{
+    font-family:Fraunces,serif;font-size:clamp(1.6rem,4.5vw,2.9rem);line-height:1.25;
+    max-width:24ch;margin:0 auto;text-align:center;text-wrap:balance;
+  }
+  blockquote::before{content:"“";display:block;color:var(--ember);font-size:1.6em;line-height:.6;margin-bottom:.25rem}
+  .quote-by{text-align:center;margin-top:1.5rem}
+
+  /* gallery */
+  /* Bento: 4 cols x 3 rows, every cell filled
+       A A B C
+       A A D C
+       E F F G                                        */
+  .gallery{
+    display:grid;gap:clamp(.6rem,1.5vw,1rem);margin-top:3rem;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:clamp(130px,17vw,230px);
+    grid-auto-flow:dense;
+  }
+  .gallery .ph{min-height:0;height:100%;aspect-ratio:auto;padding:.5rem}
+  .gallery .a{grid-column:1/3;grid-row:1/3}
+  .gallery .b{grid-column:3;grid-row:1}
+  .gallery .c{grid-column:4;grid-row:1/3}
+  .gallery .d{grid-column:3;grid-row:2}
+  .gallery .e{grid-column:1;grid-row:3}
+  .gallery .f{grid-column:2/4;grid-row:3}
+  .gallery .g{grid-column:4;grid-row:3}
+  @media(max-width:720px){
+    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(120px,36vw,200px)}
+    .gallery .ph{grid-column:auto;grid-row:auto}
+    .gallery .a{grid-column:span 2;grid-row:span 2}
+    .gallery .c{grid-row:span 2}
+    .gallery .f{grid-column:span 2}
+  }
+
+  /* next edition */
+  .next{background:linear-gradient(160deg,#2a130d,#150d0b 60%);border-top:1px solid var(--line);text-align:center}
+  .next h2{margin-inline:auto;max-width:14ch}
+  .date{font-family:Fraunces,serif;font-size:clamp(1.4rem,4vw,2.2rem);color:var(--gold);margin-bottom:2rem}
+  .count{display:flex;justify-content:center;gap:clamp(.6rem,3vw,1.5rem);margin-bottom:2.5rem}
+  .count div{min-width:4.2rem;padding:.9rem .5rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+  .count b{display:block;font-family:Fraunces,serif;font-size:clamp(1.8rem,6vw,2.8rem);font-weight:400;line-height:1}
+  .count span{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+  .info{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    max-width:var(--max);margin:0 auto 2.5rem;text-align:left;
+    background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  }
+  .info .cell{
+    background:linear-gradient(180deg,#221713,#1a110e);
+    padding:clamp(1.4rem,3vw,2rem) clamp(1.25rem,2.5vw,1.75rem);
+    display:flex;flex-direction:column;
+  }
+  .info .txt{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+  .info small{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;font-weight:600}
+  .info .val{font-family:Fraunces,Georgia,serif;font-size:clamp(1.2rem,2.2vw,1.45rem);line-height:1.25;color:var(--text);overflow-wrap:anywhere}
+  .info .sub{color:var(--muted);font-size:.9rem;line-height:1.5}
+  .info a{color:inherit;text-decoration:none;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .25s,color .2s}
+  .info a:hover{color:var(--gold);background-size:100% 1px}
+  .info .tba{display:inline-block;width:fit-content;margin-top:.2rem;padding:.2rem .7rem;border-radius:999px;border:1px dashed rgba(226,174,78,.5);color:var(--gold);font-size:.8rem}
+  @media(max-width:900px){.info{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){
+    .info{grid-template-columns:1fr}
+  }
+
+  footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;text-align:center}
+  footer .script{font-size:1.6rem;display:block;margin-bottom:.4rem}
+
+  .socials{display:flex;justify-content:center;gap:.75rem;margin:1.1rem 0 1.25rem}
+  .socials a{
+    width:48px;height:48px;display:grid;place-items:center;border-radius:50%;
+    border:1px solid var(--line);color:var(--text);transition:border-color .2s,background .2s,color .2s;
+  }
+  .socials a:hover{border-color:var(--gold);background:rgba(226,174,78,.1);color:var(--gold)}
+  .socials svg{width:22px;height:22px;fill:currentColor}
+  .socials svg[fill="none"]{fill:none}
+
+  /* motion */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" aria-label="Festival of Praise Vienna, home"><img src="fop-logo-full-cut.jpg" alt="Festival of Praise — Sweet Psalmist Vienna"></a>
+    <nav aria-label="Primary">
+      <a class="link" href="#story">The story</a>
+      <a class="link" href="#night">The night</a>
+      <a class="link" href="#voices">The voices</a>
+      <a class="btn" href="#next">Join us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">#FOPVienna · Gospel &amp; praise, in Vienna</p>
+      <h1>A heart full of <em>thanksgiving.</em></h1>
+      <!-- <p class="lede">A time to just give it back to God. Come and lift your voice with us.</p> -->
+      <div class="cta">
+        <a class="btn" href="#next">Next edition · 26 Dec 2026</a>
+        <a class="btn ghost" href="#story">Read our story</a>
+      </div>
+      <!-- <div class="scroll-cue">Scroll<span></span></div> -->
+    </div>
+  </div>
+
+  <!-- 1 · CONVICTION -->
+  <section id="story">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="chapter-no">Chapter one</p>
+        <h2>It began with a conviction.</h2>
+        <div class="prose">
+          <p><strong>Praise.</strong> Not as a performance, and not as a program, but as an answer.</p>
+          <p>Festival of Praise started with one simple idea: that there should be a time set apart to <strong>just give it back to God</strong>. A room full of people, a heart full of thanksgiving, and nothing else we needed to bring.</p>
+          <p>Everything since has grown from that one conviction.</p>
+        </div>
+      </div>
+      <div class="ph r-video reveal" role="img" aria-label="Placeholder: festival story video">
+        <div>
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="M20 16l14 8-14 8z"/></svg>
+          <b>Video placeholder</b>
+          Our story in a minute (16:9)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · THE NIGHT -->
+  <section class="night" id="night">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="chapter-no">Chapter two</p>
+        <h2>What a night feels like.</h2>
+        <div class="prose"><p>You don't need to know anyone, or know the songs. Here is how an evening tends to unfold.</p></div>
+      </div>
+      <div class="beats">
+        <article class="beat reveal"><div class="n">01</div><h3>Arrive</h3><p>Walk in as you are, after a long week or a long year. Someone will make room for you.</p></article>
+        <article class="beat reveal"><div class="n">02</div><h3>Praise</h3><p>Gospel music, live worship and voices joining together until the room is one sound.</p></article>
+        <article class="beat reveal"><div class="n">03</div><h3>Give thanks</h3><p>A quiet moment to remember what you have been given, and to give it back.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · VOICES -->
+  <section id="voices">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="chapter-no">Chapter three</p>
+        <h2>The voices that carry it.</h2>
+        <div class="prose"><p>Ministers and artists who have led the praise at recent editions.</p></div>
+      </div>
+      <div class="voices">
+        <article class="voice reveal">
+          <div class="ph" role="img" aria-label="Placeholder: photo of Minister Angela Imasogie"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo placeholder</b></div></div>
+          <h3>Minister Angela Imasogie</h3>
+          <p>ORI Worship · Divine Light Gospel Band</p>
+        </article>
+        <article class="voice reveal">
+          <div class="ph" role="img" aria-label="Placeholder: photo of Tosin Moses"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo placeholder</b></div></div>
+          <h3>Tosin Moses</h3>
+          <p>Gospel artist</p>
+        </article>
+        <article class="voice reveal">
+          <div class="ph" role="img" aria-label="Placeholder: photo of Marcus Schuh"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo placeholder</b></div></div>
+          <h3>Marcus Schuh</h3>
+          <p>Austrian singer-songwriter</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · MILESTONE -->
+  <section class="milestone">
+    <div class="wrap reveal">
+      <p class="chapter-no">Chapter four</p>
+      <div class="big" aria-hidden="true">63</div>
+      <h2>Editions, and still giving thanks.</h2>
+      <div class="prose"><p>Every quarter, we gather again. Season after season, edition after edition, the heart of it has not changed.</p></div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section style="padding-top:0">
+    <div class="wrap reveal">
+      <blockquote>Praise is what we have when we've run out of words, and what we give back when we've run out of reasons to hold on.</blockquote>
+      <p class="quote-by"><span class="script" style="font-size:1.8rem">Festival of Praise Vienna</span></p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="night" id="gallery">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="chapter-no">Moments</p>
+        <h2>Seen and sung.</h2>
+      </div>
+      <div class="gallery">
+        <div class="ph a reveal" role="img" aria-label="Placeholder: large event photo"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo placeholder</b>Large</div></div>
+        <div class="ph b reveal" role="img" aria-label="Placeholder: event photo"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo</b></div></div>
+        <div class="ph c reveal" role="img" aria-label="Placeholder: tall event photo"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo</b>Tall</div></div>
+        <div class="ph d reveal" role="img" aria-label="Placeholder: event photo"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo</b></div></div>
+        <div class="ph e reveal" role="img" aria-label="Placeholder: event photo"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo</b></div></div>
+        <div class="ph f reveal" role="img" aria-label="Placeholder: recap video"><div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="M20 16l14 8-14 8z"/></svg><b>Video placeholder</b>Recap</div></div>
+        <div class="ph g reveal" role="img" aria-label="Placeholder: event photo"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT EDITION -->
+  <section class="next" id="next">
+    <div class="wrap reveal">
+      <p class="eyebrow">The next chapter</p>
+      <h2>Come and give thanks with us.</h2>
+      <p class="date">Saturday, 26 December 2026</p>
+
+      <div class="count" id="count" aria-live="off" aria-label="Countdown to 26 December 2026">
+        <div><b id="d">--</b><span>Days</span></div>
+        <div><b id="h">--</b><span>Hours</span></div>
+        <div><b id="m">--</b><span>Mins</span></div>
+        <div><b id="s">--</b><span>Secs</span></div>
+      </div>
+
+      <div class="info">
+        <div class="cell">
+          <div class="txt"><small>Who</small><div class="val">Everyone is welcome</div><div class="sub">Open to all in Vienna. Bring family and friends.</div></div>
+        </div>
+        <div class="cell">
+          <div class="txt"><small>Where</small><div class="val"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kenyongasse+15+1070+Wien" target="_blank" rel="noopener">Kenyongasse 15</a></div><div class="sub">1070 Wien, Austria</div></div>
+        </div>
+        <div class="cell">
+          <div class="txt"><small>Time</small><div class="val">26 December</div><span class="tba">Start time to be announced</span></div>
+        </div>
+        <div class="cell">
+          <div class="txt"><small>Contact</small><div class="val"><a href="mailto:fopvienna@gmail.com">fopvienna@gmail.com</a></div><div class="sub"><a href="tel:+436601691181">+43 660 1691181</a></div></div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kenyongasse+15+1070+Wien" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn ghost" href="mailto:fopvienna@gmail.com?subject=Festival%20of%20Praise%20Vienna">Say hello</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="script">A heart full of thanksgiving</span>
+    <!-- TODO: replace each href="#" with the real FOP Vienna page URL -->
+    <nav class="socials" aria-label="Social media">
+      <a href="#" target="_blank" rel="noopener" aria-label="Festival of Praise Vienna on YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>
+      </a>
+      <a href="#" target="_blank" rel="noopener" aria-label="Festival of Praise Vienna on Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.400H7.700V13h2.700v8z"/></svg>
+      </a>
+      <a href="#" target="_blank" rel="noopener" aria-label="Festival of Praise Vienna on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </nav>
+    Festival of Praise Vienna · #FOPVienna
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+    },{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  })();
+
+  // Countdown (Vienna is UTC+1 in December; the start time is still to be announced, so we count to local midnight)
+  (function(){
+    var target=new Date('2026-12-26T00:00:00+01:00').getTime();
+    var ids={d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
+    function pad(n){return String(n).padStart(2,'0')}
+    function tick(){
+      var t=Math.max(0,target-Date.now());
+      ids.d.textContent=Math.floor(t/864e5);
+      ids.h.textContent=pad(Math.floor(t%864e5/36e5));
+      ids.m.textContent=pad(Math.floor(t%36e5/6e4));
+      ids.s.textContent=pad(Math.floor(t%6e4/1e3));
+    }
+    tick();setInterval(tick,1000);
+  })();
+</script>
+</body>
+</html>

@@ -419,7 +419,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r="1" fill="currentColor" stroke="none"/></svg>
         </a>
       </div>
-      <a class="btn" href="#next" aria-label="Join the family">Join<span class="us" aria-hidden="true">&nbsp;the family</span></a>
+      <a class="btn" href="https://wa.me/436601691181?text=Hello%2C%20I%27d%20like%20to%20join%20the%20Festival%20of%20Praise%20Vienna%20family." target="_blank" rel="noopener" aria-label="Join the family on WhatsApp">Join<span class="us" aria-hidden="true">&nbsp;the family</span></a>
     </nav>
   </div>
 </header>
@@ -435,7 +435,7 @@
         <p class="hero-date">Festival of Praise Vienna (often tagged as #FOPVienna) is a recurring Christian gospel and praise music concert series held in Vienna, Austria.</p>
         <div class="cta">
           <a class="btn" href="#next">Next edition · 26 Dec 2026</a>
-          <a class="btn ghost" href="#story">Watch our Story</a>
+          <a class="btn ghost" href="https://youtu.be/fUtR-hXLB8c" target="_blank" rel="noopener">Watch our Story</a>
         </div>
       </div>
       <figure class="hero-video reveal">
@@ -507,11 +507,12 @@
              </video>
              (It starts when tapped, with sound. Keep it 16:9.) -->
         <div class="night-frame">
+          <!-- Starts by itself (muted) when it scrolls into view; viewers unmute with the speaker icon in the player. -->
           <iframe
-            src="https://www.youtube-nocookie.com/embed/MpLrKiMcGPM?rel=0&amp;modestbranding=1&amp;playsinline=1"
+            id="nightVideo"
+            data-src="https://www.youtube-nocookie.com/embed/MpLrKiMcGPM?rel=0&amp;modestbranding=1&amp;playsinline=1"
             title="What a Festival of Praise Vienna night feels like"
-            loading="lazy"
-            allow="encrypted-media; picture-in-picture; fullscreen"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowfullscreen
             referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
@@ -674,6 +675,22 @@
       sb.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');
       if(v.paused)v.play();
     });
+  })();
+
+  // Chapter two video: load it and autoplay (muted) the first time it scrolls into view
+  (function(){
+    var f=document.getElementById('nightVideo');
+    if(!f)return;
+    var base=f.getAttribute('data-src');
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function load(auto){
+      f.src=auto?base+'&autoplay=1&mute=1&loop=1&playlist=MpLrKiMcGPM':base;
+    }
+    if(!('IntersectionObserver' in window)){load(false);return}
+    var io=new IntersectionObserver(function(en){
+      if(en[0].isIntersecting){io.disconnect();load(!reduce)}
+    },{threshold:.4});
+    io.observe(f);
   })();
 
   // Moments video: silent loop that plays only while it is on screen

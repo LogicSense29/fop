@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Voices — Festival of Praise Vienna</title>
+<meta name="description" content="The ministers, artists and guests who have led the praise at Festival of Praise Vienna.">
+<meta name="theme-color" content="#0d0a09">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/jpeg" href="fop-logo-cut.jpg">
+<link rel="apple-touch-icon" href="fop-logo-cut.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Festival of Praise Vienna">
+<meta property="og:title" content="The Voices | Festival of Praise Vienna">
+<meta property="og:description" content="The ministers, artists and guests who have led the praise at Festival of Praise Vienna.">
+<meta property="og:image" content="fop-logo-full-cut.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .intro{padding-block:clamp(3rem,8vw,6rem) 2rem;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,6vw,5rem);align-items:end}
+  .intro .chapter-no{grid-column:1;grid-row:1}
+  .intro h2{grid-column:1;grid-row:2}
+  .intro .prose{grid-column:2;grid-row:1 / span 2;align-self:end;font-size:clamp(1.05rem,1.5vw,1.25rem)}
+  @media(max-width:820px){.intro{display:block}.intro h2{margin-bottom:1.25rem}}
+
+  .voices{display:grid;gap:1.25rem;grid-template-columns:repeat(3,1fr);margin-top:2rem;padding-bottom:clamp(3rem,8vw,6rem)}
+  @media(max-width:820px){.voices{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.voices{gap:1rem}}
+  .ph{aspect-ratio:4/5;margin-bottom:1rem;border-radius:var(--radius);border:1px dashed rgba(226,174,78,.4);
+    background:linear-gradient(135deg,rgba(240,80,47,.18),rgba(226,174,78,.08) 50%,rgba(110,60,160,.2)),var(--card);
+    display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.85rem;padding:1rem}
+  .ph svg{width:44px;height:44px;margin:0 auto .5rem;stroke:var(--gold);fill:none;stroke-width:1.5}
+  .ph b{display:block;color:var(--text);font-weight:600}
+  .voice-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);margin-bottom:1rem;border:1px solid var(--line);display:block}
+  .voice h3{font-size:1.35rem}
+  .voice p{color:var(--muted);font-size:.92rem}
+  .voice .kind{color:var(--gold);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.25rem}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="index.html" aria-label="Festival of Praise Vienna, home"><img src="fop-logo-full-cut.jpg" alt="Festival of Praise — Sweet Psalmist Vienna"></a>
+    <a class="btn ghost small" href="index.html">Back to home</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro reveal">
+    <p class="chapter-no">The voices</p>
+    <h2>Everyone who has led the praise.</h2>
+    <div class="prose"><p>Ministers, artists and guests who have stood with us at the Festival of Praise Vienna.</p></div>
+  </div>
+
+  <div class="voices" id="list">
+    <!-- Shown when the server's list can't be reached; replaced by the live list otherwise. -->
+    <article class="voice reveal">
+      <div class="ph" role="img" aria-label="Placeholder: photo of Minister Angela Imasogie"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo placeholder</b></div></div>
+      <h3>Minister Angela Imasogie</h3>
+      <p>ORI Worship · Divine Light Gospel Band</p>
+    </article>
+    <article class="voice reveal">
+      <div class="ph" role="img" aria-label="Placeholder: photo of Tosin Moses"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo placeholder</b></div></div>
+      <h3>Tosin Moses</h3>
+      <p>Gospel artist</p>
+    </article>
+    <article class="voice reveal">
+      <div class="ph" role="img" aria-label="Placeholder: photo of Marcus Schuh"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo placeholder</b></div></div>
+      <h3>Marcus Schuh</h3>
+      <p>Austrian singer-songwriter</p>
+    </article>
+  </div>
+</main>
+
+<script>
+(function(){
+  var list=document.getElementById('list');
+  var KINDS={minister:'Minister',artist:'Artist',guest:'Guest'};
+
+  // Fade-in on scroll, same as the home page
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.12}):null;
+  function watch(el){if(io)io.observe(el);else el.classList.add('in')}
+  document.querySelectorAll('.reveal').forEach(watch);
+
+  // Text goes in as plain text, never as HTML.
+  function card(v){
+    var a=document.createElement('article');a.className='voice reveal';
+    var media;
+    if(v.photo_url){
+      media=document.createElement('img');media.src=v.photo_url;media.alt=v.name;media.loading='lazy';media.className='voice-photo';
+    }else{
+      media=document.createElement('div');media.className='ph';media.setAttribute('role','img');media.setAttribute('aria-label','No photo yet for '+v.name);
+    }
+    a.appendChild(media);
+    if(KINDS[v.kind]){var k=document.createElement('div');k.className='kind';k.textContent=KINDS[v.kind];a.appendChild(k)}
+    var h=document.createElement('h3');h.textContent=v.name;a.appendChild(h);
+    var p=document.createElement('p');p.textContent=v.role||'';a.appendChild(p);
+    return a;
+  }
+
+  fetch('/api/voices').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(items){
+    if(!Array.isArray(items)||!items.length)return;
+    list.innerHTML='';
+    items.forEach(function(v){var c=card(v);list.appendChild(c);watch(c)});
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Festival of Praise Vienna</title>
+<meta name="theme-color" content="#0d0a09">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/jpeg" href="fop-logo-cut.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .login{max-width:420px;margin:clamp(3rem,10vw,7rem) auto 0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:2rem}
+  .login h1{font-size:2rem;margin-bottom:1.25rem}
+  .field{margin-bottom:1rem}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2rem 0 1.25rem}
+  .who{color:var(--muted);font-size:.9rem}
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+  .tab{min-height:44px;padding:.5rem 1.1rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:.92rem;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--ember);border-color:var(--ember);color:#fff}
+  .sub{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap}
+  .pill{min-height:36px;padding:.25rem .9rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer}
+  .pill[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.25rem;margin-bottom:.8rem}
+  .item .text{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Fraunces,Georgia,serif;font-size:1.05rem;line-height:1.5}
+  .item .meta{color:var(--muted);font-size:.82rem;margin:.5rem 0 .8rem}
+  .actions{display:flex;gap:.5rem;flex-wrap:wrap}
+  .empty{color:var(--muted);padding:1.5rem 0}
+  .vrow{display:grid;grid-template-columns:72px 1fr auto;gap:1rem;align-items:center}
+  .vrow img,.vrow .nophoto{width:72px;height:72px;border-radius:14px;object-fit:cover;background:#120d0b;border:1px solid var(--line)}
+  .vrow .nophoto{display:grid;place-items:center;color:var(--muted);font-size:.7rem;text-align:center}
+  @media(max-width:620px){.vrow{grid-template-columns:56px 1fr}.vrow .actions{grid-column:1 / -1}.vrow img,.vrow .nophoto{width:56px;height:56px}}
+  .vform{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem}
+  .vform .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:620px){.vform .grid{grid-template-columns:1fr}}
+  .vform .check{display:flex;align-items:center;gap:.6rem;margin-top:1rem;color:var(--muted)}
+  .vform .check input{width:20px;height:20px;accent-color:var(--ember)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="eyebrow" style="margin:0">FOP Vienna · Admin</span>
+    <a class="btn ghost small" href="/">View site</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Sign in -->
+  <form class="login" id="login" hidden>
+    <h1>Sign in</h1>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="username" required></div>
+    <div class="field"><label for="pass">Password</label><input type="password" id="pass" autocomplete="current-password" required></div>
+    <button class="btn" type="submit" style="width:100%">Sign in</button>
+    <div id="loginMsg" role="alert"></div>
+  </form>
+
+  <!-- Dashboard -->
+  <section id="app" hidden>
+    <div class="bar">
+      <span class="who" id="who"></span>
+      <button class="btn ghost small" id="logout" type="button">Sign out</button>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabT" aria-selected="true" type="button">Thanksgivings</button>
+      <button class="tab" role="tab" id="tabV" aria-selected="false" type="button">Ministers &amp; guests</button>
+      <button class="tab" role="tab" id="tabS" aria-selected="false" type="button">Subscribers</button>
+    </div>
+
+    <!-- Thanksgivings -->
+    <div id="paneT">
+      <div class="sub" id="sub">
+        <button class="pill" data-s="pending" aria-pressed="true" type="button">Waiting</button>
+        <button class="pill" data-s="approved" aria-pressed="false" type="button">On the wall</button>
+        <button class="pill" data-s="rejected" aria-pressed="false" type="button">Rejected</button>
+      </div>
+      <div id="listT"></div>
+    </div>
+
+    <!-- Voices -->
+    <div id="paneV" hidden>
+      <form class="vform" id="vform">
+        <h3 id="vformTitle" style="font-size:1.3rem;margin-bottom:1rem">Add a minister or guest</h3>
+        <input type="hidden" id="vid">
+        <div class="grid">
+          <div><label for="vname">Name</label><input type="text" id="vname" maxlength="100" required></div>
+          <div><label for="vrole">Role or line under the name</label><input type="text" id="vrole" maxlength="160" placeholder="e.g. Gospel artist"></div>
+          <div><label for="vkind">Type</label>
+            <select id="vkind"><option value="minister">Minister</option><option value="guest">Guest</option><option value="artist">Artist</option></select></div>
+          <div><label for="vsort">Order (1 is first)</label><input type="number" id="vsort" min="0" max="9999" value="10"></div>
+        </div>
+        <div style="margin-top:1rem"><label for="vphoto">Photo (JPG, PNG or WebP, up to 5 MB)</label><input type="file" id="vphoto" accept="image/jpeg,image/png,image/webp"></div>
+        <label class="check"><input type="checkbox" id="vvisible" checked> Show on the website</label>
+        <div class="actions" style="margin-top:1.25rem">
+          <button class="btn" id="vsave" type="submit">Save</button>
+          <button class="btn ghost" id="vcancel" type="button" hidden>Cancel editing</button>
+        </div>
+        <div id="vmsg" role="status"></div>
+      </form>
+      <div id="listV"></div>
+    </div>
+
+    <!-- Subscribers -->
+    <div id="paneS" hidden>
+      <div class="actions" style="margin-bottom:1rem;align-items:center">
+        <a class="btn small" href="/api/admin/subscribers.csv" download>Download spreadsheet (CSV)</a>
+        <span class="meta" id="subCount"></span>
+      </div>
+      <div id="listS"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function api(url,opts){
+    opts=opts||{};opts.credentials='same-origin';
+    return fetch(url,opts).then(function(r){
+      if(r.status===401){showLogin();throw new Error('auth')}
+      return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong');return j});
+    });
+  }
+  function flash(node,kind,text){node.innerHTML='';var d=el('div','msg '+kind,text);node.appendChild(d)}
+
+  function showLogin(){$('app').hidden=true;$('login').hidden=false}
+  function showApp(email){$('login').hidden=true;$('app').hidden=false;$('who').textContent='Signed in as '+email;loadT();loadV()}
+
+  // sign in
+  $('login').addEventListener('submit',function(e){
+    e.preventDefault();
+    fetch('/api/admin/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:$('email').value,password:$('pass').value})})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+    .then(function(res){if(res.ok){$('pass').value='';showApp(res.j.email)}else flash($('loginMsg'),'err',res.j.error||'Could not sign in.')})
+    .catch(function(){flash($('loginMsg'),'err','Could not reach the server.')});
+  });
+  $('logout').addEventListener('click',function(){
+    fetch('/api/admin/logout',{method:'POST',credentials:'same-origin'}).finally(showLogin);
+  });
+  fetch('/api/admin/me',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j)showApp(j.email);else showLogin()}).catch(showLogin);
+
+  // tabs
+  function tab(which){
+    ['t','v','s'].forEach(function(k){
+      $('tab'+k.toUpperCase()).setAttribute('aria-selected',k===which);
+      $('pane'+k.toUpperCase()).hidden=k!==which;
+    });
+    if(which==='s')loadS();
+  }
+  $('tabT').addEventListener('click',function(){tab('t')});
+  $('tabV').addEventListener('click',function(){tab('v')});
+  $('tabS').addEventListener('click',function(){tab('s')});
+
+  // ---------- subscribers ----------
+  function loadS(){
+    api('/api/admin/subscribers').then(function(rows){
+      var box=$('listS');box.innerHTML='';
+      $('subCount').textContent=rows.length+' '+(rows.length===1?'person':'people');
+      if(!rows.length){box.appendChild(el('p','empty','No emails yet.'));return}
+      rows.forEach(function(r){
+        var it=el('article','item');
+        it.appendChild(el('p','text',r.email));
+        it.appendChild(el('p','meta','Agreed '+new Date(r.consent_at).toLocaleString()));
+        var a=el('div','actions');
+        var del=el('button','btn danger small','Remove');del.type='button';
+        del.onclick=function(){if(confirm('Remove this email?'))api('/api/admin/subscribers/'+r.id,{method:'DELETE'}).then(loadS).catch(function(e){alert(e.message)})};
+        a.appendChild(del);it.appendChild(a);box.appendChild(it);
+      });
+    }).catch(function(e){if(e.message!=='auth')$('listS').textContent=e.message});
+  }
+
+  // ---------- thanksgivings ----------
+  var status='pending';
+  document.querySelectorAll('#sub .pill').forEach(function(p){
+    p.addEventListener('click',function(){
+      status=p.getAttribute('data-s');
+      document.querySelectorAll('#sub .pill').forEach(function(x){x.setAttribute('aria-pressed',x===p)});
+      loadT();
+    });
+  });
+  function setStatus(id,s){api('/api/admin/thanksgivings/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:s})}).then(loadT).catch(function(e){alert(e.message)})}
+  function loadT(){
+    api('/api/admin/thanksgivings?status='+status).then(function(rows){
+      var box=$('listT');box.innerHTML='';
+      if(!rows.length){box.appendChild(el('p','empty','Nothing here.'));return}
+      rows.forEach(function(r){
+        var it=el('article','item');
+        it.appendChild(el('p','text',r.message));
+        var when=new Date(r.created_at).toLocaleString();
+        it.appendChild(el('p','meta',[r.name||'No name',r.city,when].filter(Boolean).join(' · ')));
+        var a=el('div','actions');
+        if(status!=='approved'){var ok=el('button','btn small','Approve');ok.type='button';ok.onclick=function(){setStatus(r.id,'approved')};a.appendChild(ok)}
+        if(status!=='rejected'){var no=el('button','btn ghost small','Reject');no.type='button';no.onclick=function(){setStatus(r.id,'rejected')};a.appendChild(no)}
+        var del=el('button','btn danger small','Delete');del.type='button';
+        del.onclick=function(){if(confirm('Delete this for good?'))api('/api/admin/thanksgivings/'+r.id,{method:'DELETE'}).then(loadT).catch(function(e){alert(e.message)})};
+        a.appendChild(del);it.appendChild(a);box.appendChild(it);
+      });
+    }).catch(function(e){if(e.message!=='auth')$('listT').textContent=e.message});
+  }
+
+  // ---------- voices ----------
+  function resetV(){
+    $('vform').reset();$('vid').value='';$('vsort').value='10';$('vvisible').checked=true;
+    $('vformTitle').textContent='Add a minister or guest';$('vcancel').hidden=true;
+  }
+  $('vcancel').addEventListener('click',resetV);
+  $('vform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var id=$('vid').value,fd=new FormData();
+    fd.append('name',$('vname').value);fd.append('role',$('vrole').value);fd.append('kind',$('vkind').value);
+    fd.append('sort',$('vsort').value);fd.append('visible',$('vvisible').checked?'true':'false');
+    if($('vphoto').files[0])fd.append('photo',$('vphoto').files[0]);
+    $('vsave').disabled=true;
+    api(id?'/api/admin/voices/'+id:'/api/admin/voices',{method:id?'PUT':'POST',body:fd})
+      .then(function(){flash($('vmsg'),'ok','Saved.');resetV();loadV()})
+      .catch(function(err){flash($('vmsg'),'err',err.message)})
+      .finally(function(){$('vsave').disabled=false});
+  });
+  function editV(v){
+    $('vid').value=v.id;$('vname').value=v.name;$('vrole').value=v.role||'';$('vkind').value=v.kind;
+    $('vsort').value=v.sort;$('vvisible').checked=v.visible;$('vphoto').value='';
+    $('vformTitle').textContent='Edit '+v.name;$('vcancel').hidden=false;
+    $('vform').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function loadV(){
+    api('/api/admin/voices').then(function(rows){
+      var box=$('listV');box.innerHTML='';
+      if(!rows.length){box.appendChild(el('p','empty','No ministers or guests yet. Add the first one above.'));return}
+      rows.forEach(function(v){
+        var it=el('article','item vrow');
+        if(v.photo_url){var im=el('img');im.src=v.photo_url;im.alt='';im.loading='lazy';it.appendChild(im)}else it.appendChild(el('div','nophoto','No photo'));
+        var t=el('div');t.appendChild(el('strong',null,v.name));
+        t.appendChild(el('div','meta',[v.role,v.kind,'order '+v.sort,v.visible?'shown':'hidden'].filter(Boolean).join(' · ')));
+        it.appendChild(t);
+        var a=el('div','actions');
+        var ed=el('button','btn ghost small','Edit');ed.type='button';ed.onclick=function(){editV(v)};
+        var del=el('button','btn danger small','Delete');del.type='button';
+        del.onclick=function(){if(confirm('Delete '+v.name+'?'))api('/api/admin/voices/'+v.id,{method:'DELETE'}).then(loadV).catch(function(e){alert(e.message)})};
+        a.appendChild(ed);a.appendChild(del);it.appendChild(a);box.appendChild(it);
+      });
+    }).catch(function(e){if(e.message!=='auth')$('listV').textContent=e.message});
+  }
+})();
+</script>
+</body>
+</html>

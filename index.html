@@ -3,9 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Festival of Praise Vienna — A heart full of thanksgiving</title>
-<meta name="description" content="Festival of Praise Vienna (#FOPVienna): a quarterly gospel and praise music gathering. Next edition: 26 December 2026. Everyone in Vienna is welcome.">
+<title>Festival of Praise Vienna | Gospel &amp; Praise Concert in Vienna</title>
+<meta name="description" content="Festival of Praise Vienna (#FOPVienna) is a quarterly Christian gospel and praise music concert in Vienna, Austria. Next edition: 26 December 2026. Everyone is welcome.">
 <meta name="theme-color" content="#0d0a09">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Festival of Praise Vienna">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/jpeg" href="fop-logo-cut.jpg">
+<link rel="apple-touch-icon" href="fop-logo-cut.jpg">
+
+<!-- Social sharing (WhatsApp, Facebook, X, LinkedIn).
+     TODO when the site has its final web address: make og:image absolute, e.g. https://YOURDOMAIN/fop-logo-full-cut.jpg,
+     add <link rel="canonical" href="https://YOURDOMAIN/"> and og:url, and list the site in a sitemap. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Festival of Praise Vienna">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Festival of Praise Vienna: a heart full of thanksgiving">
+<meta property="og:description" content="A quarterly gospel and praise music concert in Vienna. Next edition: 26 December 2026. Everyone is welcome.">
+<meta property="og:image" content="fop-logo-full-cut.jpg">
+<meta property="og:image:alt" content="Festival of Praise Vienna logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Festival of Praise Vienna: a heart full of thanksgiving">
+<meta name="twitter:description" content="A quarterly gospel and praise music concert in Vienna. Next edition: 26 December 2026. Everyone is welcome.">
+<meta name="twitter:image" content="fop-logo-full-cut.jpg">
+
+<!-- Search engines: tells Google this page is an event with a date and place -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicEvent",
+  "name": "Festival of Praise Vienna",
+  "description": "A quarterly Christian gospel and praise music concert in Vienna, Austria. Everyone is welcome.",
+  "startDate": "2026-12-26T17:00:00+01:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "inLanguage": "en",
+  "image": ["fop-logo-full-cut.jpg"],
+  "location": {
+    "@type": "Place",
+    "name": "Kenyongasse 15",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Kenyongasse 15",
+      "postalCode": "1070",
+      "addressLocality": "Wien",
+      "addressCountry": "AT"
+    }
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "Festival of Praise Vienna",
+    "email": "fopvienna@gmail.com",
+    "telephone": "+43 660 1691181",
+    "sameAs": [
+      "https://www.facebook.com/olalekan.afolabi.10",
+      "https://www.instagram.com/fopvienna",
+      "https://www.youtube.com/@lekanafolabi8690"
+    ]
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -249,7 +308,12 @@
       var(--card);
     box-shadow:0 30px 70px -25px rgba(240,80,47,.4);
   }
-  .night-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .night-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+  .night-frame .sound{
+    position:absolute;right:1rem;bottom:1rem;z-index:2;min-height:44px;padding:.4rem 1rem;border-radius:999px;cursor:pointer;
+    background:rgba(13,10,9,.7);backdrop-filter:blur(6px);color:var(--text);border:1px solid var(--line);font:inherit;font-size:.82rem;
+  }
+  .night-frame .sound:hover{border-color:var(--gold)}
   .night-play{
     position:absolute;inset:0;margin:auto;width:clamp(60px,9vw,88px);height:clamp(60px,9vw,88px);
     border-radius:50%;background:var(--ember);display:grid;place-items:center;
@@ -269,16 +333,57 @@
   /* voices */
   .voices{display:grid;gap:1.25rem;grid-template-columns:repeat(3,1fr);margin-top:3rem}
   .voice .ph{aspect-ratio:4/5;margin-bottom:1rem}
+  /* Phones: one swipeable row instead of a stacked list. */
   @media(max-width:720px){
-    .voices{grid-template-columns:1fr;max-width:380px;margin-inline:auto}
-    .voice .ph{aspect-ratio:1/1}
+    .voices{
+      display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+      margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);padding-bottom:.25rem;
+    }
+    .voices::-webkit-scrollbar{display:none}
+    .voice,.voice.extra[hidden]{display:block;flex:0 0 72%;max-width:300px;scroll-snap-align:start}
+    .voice .ph,.voice-photo{aspect-ratio:4/5}
+  }
+  .voice[hidden]{display:none}
+  .voice-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);margin-bottom:1rem;border:1px solid var(--line);display:block}
+  @media(max-width:720px){.voice-photo{aspect-ratio:1/1}}
+  .more-wrap{text-align:center;margin-top:2.5rem}
+  /* Same editorial header as the other chapters */
+  #voices .wrap > .reveal{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,6vw,5rem);align-items:end}
+  #voices .chapter-no{grid-column:1;grid-row:1}
+  #voices h2{grid-column:1;grid-row:2;margin-bottom:0}
+  #voices .prose{grid-column:2;grid-row:1 / span 2;align-self:end;font-size:clamp(1.05rem,1.5vw,1.25rem)}
+  @media(max-width:820px){
+    #voices .wrap > .reveal{display:block}
+    #voices h2{margin-bottom:1.5rem}
   }
   .voice h3{font-size:1.35rem}
   .voice p{color:var(--muted);font-size:.92rem}
+
+  /* add-to-calendar pop-up */
+  .cal{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);padding:0;width:min(440px,calc(100% - 2rem));margin:auto}
+  .cal::backdrop{background:rgba(0,0,0,.65)}
+  .cal-in{padding:clamp(1.4rem,4vw,2rem);position:relative}
+  .cal h3{font-size:1.5rem;margin-bottom:.4rem}
+  .cal .lead{color:var(--muted);font-size:.95rem;margin-bottom:1.25rem}
+  .cal .x{position:absolute;top:.6rem;right:.6rem;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:1.6rem;cursor:pointer;border-radius:50%}
+  .cal .x:hover{color:var(--text)}
+  .cal-go{display:grid;gap:.6rem;margin-bottom:1.4rem}
+  .cal-go .btn{width:100%;justify-content:center;text-align:center}
+  .cal hr{border:0;border-top:1px solid var(--line);margin:0 0 1.2rem}
+  .cal label.l{display:block;font-size:.9rem;margin-bottom:.4rem}
+  .cal input[type=email]{width:100%;min-height:46px;padding:.6rem .9rem;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+  .cal input[type=email]:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .cal .consent{display:flex;gap:.6rem;align-items:flex-start;margin-top:.8rem;color:var(--muted);font-size:.82rem}
+  .cal .consent input{width:20px;height:20px;margin-top:.1rem;accent-color:var(--ember);flex:none}
+  .cal .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .cal .note{min-height:1.2em;margin-top:.7rem;font-size:.85rem;color:var(--gold)}
+  .cal .note.err{color:#ff8a70}
   .note{margin-top:1.5rem;color:var(--muted);font-size:.9rem}
 
   /* milestone */
-  .milestone{position:relative;isolation:isolate}
+  /* Chapters three and four each have their own padding, which stacked up: trim the seam between them */
+  #voices{padding-bottom:clamp(2rem,5vw,4rem)}
+  .milestone{position:relative;isolation:isolate;padding-top:clamp(2rem,5vw,4rem)}
   .milestone::before{
     content:"";position:absolute;inset:0;z-index:-1;
     background:radial-gradient(50% 60% at 50% 60%,rgba(226,174,78,.12),transparent 70%);
@@ -434,7 +539,7 @@
         <h1>A heart full of <em>thanksgiving.</em></h1>
         <p class="hero-date">Festival of Praise Vienna (often tagged as #FOPVienna) is a recurring Christian gospel and praise music concert series held in Vienna, Austria.</p>
         <div class="cta">
-          <a class="btn" href="#next">Next edition · 26 Dec 2026</a>
+          <button class="btn" type="button" id="calOpen">Add to Calendar · 26 Dec</button>
           <a class="btn ghost" href="https://youtu.be/fUtR-hXLB8c" target="_blank" rel="noopener">Watch our Story</a>
         </div>
       </div>
@@ -443,8 +548,8 @@
           <!-- Browsers only allow autoplay when muted; the speaker button turns sound on. -->
           <video id="heroVideo" autoplay muted loop playsinline preload="auto" aria-label="Highlights from a past Festival of Praise night">
             <source src="fop-hero.webm" type="video/webm">
-            <!-- Optional fallback for older iPhones: add fop-hero.mp4 and uncomment
-            <source src="fop-hero.mp4" type="video/mp4"> -->
+            <!-- iPhones and older Safari cannot play .webm: they use this one (H.264 .mp4) -->
+            <source src="fop-hero.mp4" type="video/mp4">
           </video>
           <button class="sound" id="heroSound" type="button" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
         </div>
@@ -510,25 +615,25 @@
           <!-- Starts by itself (muted) when it scrolls into view; viewers unmute with the speaker icon in the player. -->
           <iframe
             id="nightVideo"
-            data-src="https://www.youtube-nocookie.com/embed/MpLrKiMcGPM?rel=0&amp;modestbranding=1&amp;playsinline=1"
+            data-src="https://www.youtube-nocookie.com/embed/MpLrKiMcGPM?rel=0&amp;modestbranding=1&amp;playsinline=1&amp;controls=0&amp;disablekb=1&amp;fs=0&amp;iv_load_policy=3&amp;enablejsapi=1"
             title="What a Festival of Praise Vienna night feels like"
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowfullscreen
+            allow="autoplay; encrypted-media"
             referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <button class="sound" id="nightSound" type="button" aria-pressed="false" aria-label="Turn sound on" hidden>Sound off</button>
         </div>
         <figcaption>Arrive. Praise. Give thanks.</figcaption>
     </figure>
   </section>
 
-  <!-- 3 · VOICES (commented out for now; remove this line and the closing marker below to bring it back)
+  <!-- 3 · VOICES -->
   <section id="voices">
     <div class="wrap">
       <div class="reveal">
         <p class="chapter-no">Chapter three</p>
         <h2>The voices that carry it.</h2>
-        <div class="prose"><p>Ministers and artists who have led the praise at recent editions.</p></div>
+        <div class="prose"><p>Ministers and artists who had shown at recent editions.</p></div>
       </div>
-      <div class="voices">
+      <div class="voices" id="voicesGrid">
         <article class="voice reveal">
           <div class="ph" role="img" aria-label="Placeholder: photo of Minister Angela Imasogie"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo placeholder</b></div></div>
           <h3>Minister Angela Imasogie</h3>
@@ -545,15 +650,17 @@
           <p>Austrian singer-songwriter</p>
         </article>
       </div>
+      <div class="more-wrap">
+        <a class="btn ghost" id="voicesMore" href="voices.html">See more</a>
+      </div>
     </div>
   </section>
-  END OF VOICES -->
 
   <!-- 4 · MILESTONE -->
   <section class="milestone">
     <div class="wrap">
       <div class="head reveal">
-        <p class="chapter-no">Chapter three</p>
+        <p class="chapter-no">Chapter four</p>
         <h2>Editions, and still giving thanks.</h2>
         <div class="prose"><p>Every quarter, we gather again. Season after season, edition after edition, the heart of it has not changed.</p></div>
       </div>
@@ -561,7 +668,7 @@
         <div class="tally-num"><span class="big" id="count63" aria-label="63 editions">63</span><small>Editions</small></div>
         <div>
           <div class="tally-dots" id="dots63" aria-hidden="true"></div>
-          <p class="tally-note">Each gold dot is an edition. The orange one is next: <b>26 December</b>.</p>
+          <p class="tally-note" id="tallyNote">Each gold dot is an edition. The orange one is next: <b>26 December</b>.</p>
         </div>
       </div>
     </div>
@@ -591,6 +698,8 @@
         <img class="pic e reveal" src="fop-7.jpg" width="720" height="714" loading="lazy" decoding="async" alt="Two people shaking hands and holding an award in a bright, leafy room">
         <video class="pic f reveal" id="momentsVideo" muted loop playsinline preload="metadata" aria-label="Video from a past Festival of Praise night">
           <source src="fop-video-1.webm" type="video/webm">
+          <!-- iPhones and older Safari cannot play .webm: they use this one (H.264 .mp4) -->
+          <source src="fop-video-1.mp4" type="video/mp4">
         </video>
         <img class="pic g reveal" src="fop-3.webp" width="1070" height="716" loading="lazy" decoding="async" alt="A congregation standing and singing from song sheets" style="object-position:45% 30%">
       </div>
@@ -602,7 +711,7 @@
     <div class="wrap reveal">
       <p class="eyebrow">The next chapter</p>
       <h2>Come and give thanks with us.</h2>
-      <p class="date">Saturday, 26 December 2026</p>
+      <p class="date" id="nextDate">Saturday, 26 December 2026</p>
 
       <div class="count" id="count" aria-live="off" aria-label="Countdown to 26 December 2026">
         <div><b id="d">--</b><span>Days</span></div>
@@ -616,10 +725,10 @@
           <div class="txt"><small>Who</small><div class="val">Everyone is welcome</div><div class="sub">Open to all in Vienna. Bring family and friends.</div></div>
         </div>
         <div class="cell">
-          <div class="txt"><small>Where</small><div class="val"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kenyongasse+15+1070+Wien" target="_blank" rel="noopener">Kenyongasse 15</a></div><div class="sub">1070 Wien, Austria</div></div>
+          <div class="txt"><small>Where</small><div class="val"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kenyongasse+15+1070+Wien" target="_blank" rel="noopener">Kenyongasse 15</a></div><div class="sub">CVJM Building (Praise House)<br>1070 Wien, Austria</div></div>
         </div>
         <div class="cell">
-          <div class="txt"><small>Time</small><div class="val">26 December</div><span class="tba">Start time to be announced</span></div>
+          <div class="txt"><small>Time</small><div class="val" id="timeVal">26 December</div><div class="sub" id="timeSub">5:00 PM (CET)</div></div>
         </div>
         <div class="cell">
           <div class="txt"><small>Contact</small><div class="val"><a href="mailto:fopvienna@gmail.com">fopvienna@gmail.com</a></div><div class="sub"><a href="tel:+436601691181">+43 660 1691181</a></div></div>
@@ -628,11 +737,33 @@
 
       <div class="cta">
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kenyongasse+15+1070+Wien" target="_blank" rel="noopener">Get directions</a>
-        <a class="btn ghost" href="mailto:fopvienna@gmail.com?subject=Festival%20of%20Praise%20Vienna">Say hello</a>
+        <a class="btn ghost" href="thanksgiving.html">Share your thanksgiving</a>
       </div>
     </div>
   </section>
 </main>
+
+<!-- Add to calendar pop-up. The email is optional; the calendar always opens either way. -->
+<dialog class="cal" id="calDlg" aria-labelledby="calTitle">
+  <div class="cal-in">
+    <button class="x" type="button" id="calX" aria-label="Close">&times;</button>
+    <h3 id="calTitle">Save the date</h3>
+    <p class="lead">Saturday 26 December 2026, 5:00 PM (CET) · Kenyongasse 15, Vienna</p>
+    <div class="cal-go">
+      <a class="btn" id="calGoogle" target="_blank" rel="noopener"
+         href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Festival%20of%20Praise%20Vienna&amp;dates=20261226T160000Z/20261226T200000Z&amp;location=Kenyongasse%2015%2C%201070%20Wien%2C%20Austria&amp;details=A%20gospel%20and%20praise%20music%20gathering%20in%20Vienna.%20Everyone%20is%20welcome.%20Contact%3A%20fopvienna%40gmail.com">Google Calendar</a>
+      <a class="btn ghost" id="calIcs" href="festival-of-praise-vienna.ics" download="festival-of-praise-vienna.ics">Apple, Outlook or other (.ics)</a>
+    </div>
+    <hr>
+    <form id="calForm" novalidate>
+      <label class="l" for="calEmail">Want a reminder and updates? <span style="color:var(--muted)">(optional)</span></label>
+      <input type="email" id="calEmail" maxlength="200" autocomplete="email" placeholder="you@example.com">
+      <div class="trap" aria-hidden="true"><label for="calWeb">Leave this empty</label><input type="text" id="calWeb" tabindex="-1" autocomplete="off"></div>
+      <label class="consent"><input type="checkbox" id="calConsent"> <span>Yes, you may email me about Festival of Praise Vienna. I can unsubscribe at any time.</span></label>
+      <div class="note" id="calNote" role="status"></div>
+    </form>
+  </div>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -677,15 +808,66 @@
     });
   })();
 
+  // Voices: show the first three from the admin's database; "See more" opens the full list on voices.html
+  (function(){
+    var grid=document.getElementById('voicesGrid');
+    if(!grid)return;
+    var SHOW=3;
+    var more=document.getElementById('voicesMore');
+
+    // Build a card from the admin's database. Text goes in as plain text, never as HTML.
+    function card(v){
+      var a=document.createElement('article');
+      a.className='voice reveal in';
+      var media;
+      if(v.photo_url){
+        media=document.createElement('img');media.src=v.photo_url;media.alt=v.name;media.loading='lazy';media.className='voice-photo';
+      }else{
+        media=document.createElement('div');media.className='ph';media.setAttribute('role','img');media.setAttribute('aria-label','No photo yet for '+v.name);
+      }
+      var h=document.createElement('h3');h.textContent=v.name;
+      var p=document.createElement('p');p.textContent=v.role||'';
+      a.appendChild(media);a.appendChild(h);a.appendChild(p);
+      return a;
+    }
+
+    // Use the live list when the server has one; otherwise the cards already on the page stay.
+    fetch('/api/voices').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+      if(Array.isArray(list)&&list.length){
+        grid.innerHTML='';
+        list.slice(0,SHOW).forEach(function(v){grid.appendChild(card(v))});
+        // Nothing more to see: hide the link
+        if(more&&list.length<=SHOW)more.parentNode.hidden=true;
+      }
+    }).catch(function(){});
+  })();
+
   // Chapter two video: load it and autoplay (muted) the first time it scrolls into view
   (function(){
     var f=document.getElementById('nightVideo');
     if(!f)return;
     var base=f.getAttribute('data-src');
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var sb=document.getElementById('nightSound'),on=false;
     function load(auto){
-      f.src=auto?base+'&autoplay=1&mute=1&loop=1&playlist=MpLrKiMcGPM':base;
+      if(!auto){
+        // No autoplay (reduced motion or old browser): people must be able to press play, so keep YouTube's controls.
+        f.style.pointerEvents='auto';
+        f.src=base.replace('controls=0','controls=1');
+        return;
+      }
+      f.src=base+'&autoplay=1&mute=1&loop=1&playlist=MpLrKiMcGPM';
+      // Our own sound button (the YouTube controls are hidden). Commands go to the player by message.
+      if(sb)f.addEventListener('load',function(){sb.hidden=false},{once:true});
     }
+    if(sb)sb.addEventListener('click',function(){
+      on=!on;
+      f.contentWindow.postMessage(JSON.stringify({event:'command',func:on?'unMute':'mute',args:[]}),'*');
+      if(on)f.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*');
+      sb.textContent=on?'Sound on':'Sound off';
+      sb.setAttribute('aria-pressed',String(on));
+      sb.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');
+    });
     if(!('IntersectionObserver' in window)){load(false);return}
     var io=new IntersectionObserver(function(en){
       if(en[0].isIntersecting){io.disconnect();load(!reduce)}
@@ -720,13 +902,40 @@
     update();
   })();
 
-  // Chapter three: one dot per edition, and the number counts up when it scrolls into view
+  // ---- EDITIONS: the one place to update after each edition ----
+  // BASE = editions already held before the first date below. Add each new edition to the list (in date order).
+  // Once an edition's end time has passed, it counts as held and the page moves on to the next one by itself.
+  // With no future date listed, the page says "to be announced" until you add one.
+  var BASE=63;
+  var EDITIONS=[
+    {start:'2026-12-26T17:00:00+01:00',end:'2026-12-26T21:00:00+01:00',full:'Saturday, 26 December 2026',short:'26 December',time:'5:00 PM (CET)',ics:true}
+  ];
+  var NOW=Date.now();
+  var HELD=BASE+EDITIONS.filter(function(e){return Date.parse(e.end)<NOW}).length;
+  var NEXT=EDITIONS.filter(function(e){return Date.parse(e.end)>=NOW})[0]||null;
+
+  // Next-edition section follows the data above
+  (function(){
+    var $=function(id){return document.getElementById(id)};
+    if($('nextDate'))$('nextDate').textContent=NEXT?NEXT.full:'Next date to be announced';
+    if($('timeVal'))$('timeVal').textContent=NEXT?NEXT.short:'To be announced';
+    if($('timeSub'))$('timeSub').textContent=NEXT?NEXT.time:'Follow us for the date';
+    if($('count')&&!NEXT)$('count').style.display='none';
+    if($('calOpen')&&!(NEXT&&NEXT.ics))$('calOpen').style.display='none';
+  })();
+
+  // Chapter four: one dot per edition, and the number counts up when it scrolls into view
   (function(){
     var tally=document.getElementById('tally'),dots=document.getElementById('dots63'),num=document.getElementById('count63');
     if(!tally||!dots||!num)return;
-    var TOTAL=63,i,d;
+    var TOTAL=HELD,i,d;
+    num.setAttribute('aria-label',TOTAL+' editions');num.textContent=TOTAL;
+    var note=document.getElementById('tallyNote');
+    if(note){note.textContent='';
+      if(NEXT){note.appendChild(document.createTextNode('Each gold dot is an edition. The orange one is next: '));var b=document.createElement('b');b.textContent=NEXT.short;note.appendChild(b);note.appendChild(document.createTextNode('.'))}
+      else note.textContent='Each gold dot is an edition. The next date will be announced soon.';}
     for(i=0;i<TOTAL;i++){d=document.createElement('span');d.className='dot';d.style.setProperty('--i',i);dots.appendChild(d)}
-    d=document.createElement('span');d.className='dot next';d.style.setProperty('--i',TOTAL);dots.appendChild(d);
+    if(NEXT){d=document.createElement('span');d.className='dot next';d.style.setProperty('--i',TOTAL);dots.appendChild(d)}
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function start(){
       tally.classList.add('go');
@@ -747,9 +956,48 @@
     io.observe(tally);
   })();
 
-  // Countdown (Vienna is UTC+1 in December; the start time is still to be announced, so we count to local midnight)
+  // Add to calendar: the calendar always opens. If an email is typed (and the box ticked) it is saved too.
   (function(){
-    var target=new Date('2026-12-26T00:00:00+01:00').getTime();
+    var dlg=document.getElementById('calDlg'),open=document.getElementById('calOpen');
+    if(!dlg||!open)return;
+    var email=document.getElementById('calEmail'),consent=document.getElementById('calConsent'),
+        note=document.getElementById('calNote'),web=document.getElementById('calWeb');
+    function say(t,err){note.textContent=t;note.className='note'+(err?' err':'')}
+    open.addEventListener('click',function(){say('');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+    document.getElementById('calX').addEventListener('click',function(){dlg.close()});
+    dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+
+    // Returns true when the form is fine to continue (no email typed, or a valid one with the box ticked).
+    function check(){
+      var v=email.value.trim();
+      if(!v)return true;
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){say('That email does not look right.',true);email.focus();return false}
+      if(!consent.checked){say('Please tick the box so we may email you, or clear the email.',true);return false}
+      return true;
+    }
+    // Save the email and tell the truth about the result.
+    function save(){
+      var v=email.value.trim();
+      if(!v)return;
+      fetch('/api/subscribers',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
+        body:JSON.stringify({email:v,consent:true,website:web.value})})
+        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){
+          if(r.ok)say('Thank you, your email is saved. See you on 26 December.');
+          else say(j.error||'We could not save your email. The calendar still works.',true);
+        })})
+        .catch(function(){say('We could not save your email. The calendar still works.',true)});
+    }
+    function go(e){if(!check()){e.preventDefault();return}save()}
+    document.getElementById('calGoogle').addEventListener('click',go);
+    document.getElementById('calIcs').addEventListener('click',go);
+    // Pressing Enter in the email box saves it without choosing a calendar yet
+    document.getElementById('calForm').addEventListener('submit',function(e){e.preventDefault();if(email.value.trim()&&check())save()});
+  })();
+
+  // Countdown to the start: 5:00 PM Vienna time (UTC+1 in December)
+  (function(){
+    if(!NEXT)return;
+    var target=Date.parse(NEXT.start);
     var ids={d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
     function pad(n){return String(n).padStart(2,'0')}
     function tick(){

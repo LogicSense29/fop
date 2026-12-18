@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanksgiving Wall — Festival of Praise Vienna</title>
+<meta name="description" content="Share what you are thankful for. A wall of thanksgivings from the Festival of Praise Vienna family.">
+<meta name="theme-color" content="#0d0a09">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/jpeg" href="fop-logo-cut.jpg">
+<link rel="apple-touch-icon" href="fop-logo-cut.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Festival of Praise Vienna">
+<meta property="og:title" content="Thanksgiving Wall | Festival of Praise Vienna">
+<meta property="og:description" content="Share what you are thankful for and read thanksgivings from the Festival of Praise Vienna family.">
+<meta property="og:image" content="fop-logo-full-cut.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .intro{padding-block:clamp(3rem,8vw,6rem) 2rem;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,6vw,5rem);align-items:end}
+  .intro .chapter-no{grid-column:1;grid-row:1}
+  .intro h2{grid-column:1;grid-row:2}
+  .intro .prose{grid-column:2;grid-row:1 / span 2;align-self:end;font-size:clamp(1.05rem,1.5vw,1.25rem)}
+  @media(max-width:820px){.intro{display:block}.intro h2{margin-bottom:1.25rem}}
+
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(1.25rem,4vw,2.25rem);
+    width:100%;margin-top:2rem;position:relative}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.1rem}
+  @media(max-width:620px){.row{grid-template-columns:1fr}}
+  .field{margin-bottom:1.1rem}
+  .row .field{margin-bottom:0}
+  .count{float:right;color:var(--muted);font-size:.8rem;letter-spacing:0;text-transform:none;font-weight:400}
+  .consent{display:flex;gap:.7rem;align-items:flex-start;margin:1.2rem 0 1.5rem;color:var(--muted);font-size:.92rem}
+  .consent input{width:20px;height:20px;margin-top:.2rem;accent-color:var(--ember);flex:none}
+
+  .wall-head{margin-top:clamp(3.5rem,8vw,6rem);display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .wall{columns:3 280px;column-gap:1.1rem;margin-top:2rem}
+  .note{break-inside:avoid;background:linear-gradient(180deg,#221713,#1a110e);border:1px solid var(--line);
+    border-radius:var(--radius);padding:1.4rem 1.4rem 1.2rem;margin-bottom:1.1rem;position:relative}
+  .note::before{content:"“";position:absolute;top:.4rem;left:1rem;font-family:Fraunces,serif;font-size:3rem;line-height:1;color:var(--ember);opacity:.8}
+  .note p{padding-top:1.4rem;font-family:Fraunces,Georgia,serif;font-size:1.12rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+  .note footer{all:unset;display:block;margin-top:1rem;color:var(--gold);font-size:.85rem;letter-spacing:.04em}
+  .empty{color:var(--muted);padding:2rem 0}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="/" aria-label="Festival of Praise Vienna, home"><img src="fop-logo-full-cut.jpg" alt="Festival of Praise — Sweet Psalmist Vienna"></a>
+    <a class="btn ghost small" href="/">Back to home</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro reveal">
+    <p class="chapter-no">Thanksgiving wall</p>
+    <h2>What are you thankful for?</h2>
+    <div class="prose"><p>Praise begins with thanks. Write down what God has done for you, big or small, and add it to the wall for the whole family to read.</p></div>
+  </div>
+
+  <form class="form-card reveal" id="form" novalidate>
+    <div class="row">
+      <div class="field">
+        <label for="name">Your name <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">(optional)</span></label>
+        <input type="text" id="name" maxlength="60" autocomplete="given-name" placeholder="First name is fine">
+      </div>
+      <div class="field">
+        <label for="city">City <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">(optional)</span></label>
+        <input type="text" id="city" maxlength="60" placeholder="Vienna">
+      </div>
+    </div>
+    <div class="field">
+      <label for="message">My thanksgiving <span class="count" id="count">0 / 500</span></label>
+      <textarea id="message" maxlength="500" required placeholder="I am thankful for…"></textarea>
+    </div>
+    <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+    <label class="consent" style="text-transform:none;letter-spacing:0;font-weight:400;margin-bottom:1.5rem">
+      <input type="checkbox" id="consent">
+      <span>I am happy for this to be shown on the wall. Please don't include phone numbers, addresses or other private details.</span>
+    </label>
+    <button class="btn" id="send" type="submit">Share my thanksgiving</button>
+    <p class="hint" style="margin-top:.9rem">Every message is read by our team before it appears on the wall.</p>
+    <div id="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <div class="wall-head reveal">
+    <div><p class="chapter-no">The wall</p><h2 style="font-size:clamp(1.8rem,4vw,2.6rem)">Thanks, shared.</h2></div>
+  </div>
+  <div class="wall" id="wall" aria-live="polite"></div>
+  <p class="empty" id="empty" hidden></p>
+</main>
+
+<footer><div class="wrap">Festival of Praise Vienna · #FOPVienna</div></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var form=$('form'),msg=$('message'),count=$('count'),status=$('status'),send=$('send');
+
+  // reveal on scroll
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+    els.forEach(function(e){io.observe(e)});
+  }else{els.forEach(function(e){e.classList.add('in')})}
+
+  msg.addEventListener('input',function(){count.textContent=msg.value.length+' / 500'});
+
+  function show(kind,text){status.innerHTML='';var d=document.createElement('div');d.className='msg '+kind;d.textContent=text;status.appendChild(d)}
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    status.innerHTML='';
+    if(msg.value.trim().length<10){show('err','Please write at least a sentence.');return}
+    if(!$('consent').checked){show('err','Please tick the box to say we may share it.');return}
+    send.disabled=true;send.textContent='Sending…';
+    fetch('/api/thanksgivings',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:$('name').value,city:$('city').value,message:msg.value,consent:true,website:$('website').value})})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+    .then(function(res){
+      if(res.ok){form.reset();count.textContent='0 / 500';show('ok','Thank you. Your thanksgiving was received and will appear on the wall once our team has read it.')}
+      else{show('err',res.j.error||'Something went wrong. Please try again.')}
+    })
+    .catch(function(){show('err','We could not reach the server. Please try again in a moment.')})
+    .finally(function(){send.disabled=false;send.textContent='Share my thanksgiving'});
+  });
+
+  // the wall (everything is inserted as plain text, never as HTML)
+  var wall=$('wall'),empty=$('empty');
+  fetch('/api/thanksgivings').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    if(!list.length){empty.hidden=false;empty.textContent='No thanksgivings yet. Be the first to share one.';return}
+    list.forEach(function(t){
+      var n=document.createElement('article');n.className='note';
+      var p=document.createElement('p');p.textContent=t.message;
+      var f=document.createElement('footer');
+      var who=[t.name||'A friend',t.city].filter(Boolean).join(', ');
+      f.textContent='— '+who;
+      n.appendChild(p);n.appendChild(f);wall.appendChild(n);
+    });
+  }).catch(function(){empty.hidden=false;empty.textContent='The wall could not load right now. Please check back soon.'});
+})();
+</script>
+</body>
+</html>

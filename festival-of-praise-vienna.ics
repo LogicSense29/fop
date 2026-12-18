@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Festival of Praise Vienna//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fop-vienna-2026-12-26@fopvienna
+DTSTAMP:20261209T000000Z
+DTSTART:20261226T160000Z
+DTEND:20261226T200000Z
+SUMMARY:Festival of Praise Vienna
+LOCATION:Kenyongasse 15\, 1070 Wien\, Austria
+DESCRIPTION:A gospel and praise music gathering in Vienna. Everyone is welcome. Starts 5:00 PM (CET). Contact: fopvienna@gmail.com
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Festival of Praise Vienna is tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

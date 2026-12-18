@@ -241,7 +241,7 @@ app.get(Object.keys(PAGES), (req, res) => {
 
 // Only public site files are served, by extension, and only from the top of the fop folder.
 // Server code, .env, package files and node_modules are never reachable.
-const PUBLIC_EXT = /\.(?:html|css|jpe?g|png|webp|gif|svg|ico|webm|mp4|ics)$|^robots\.txt$/i;
+const PUBLIC_EXT = /\.(?:html|css|jpe?g|png|webp|gif|svg|ico|webm|mp4|ics|xml)$|^robots\.txt$/i;
 app.get('/:file', (req, res, next) => {
   const f = req.params.file;
   if (!PUBLIC_EXT.test(f) || f.startsWith('.')) return next();

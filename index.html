@@ -14,20 +14,20 @@
 <link rel="icon" type="image/jpeg" href="fop-logo-cut.jpg">
 <link rel="apple-touch-icon" href="fop-logo-cut.jpg">
 
-<!-- Social sharing (WhatsApp, Facebook, X, LinkedIn).
-     TODO when the site has its final web address: make og:image absolute, e.g. https://YOURDOMAIN/fop-logo-full-cut.jpg,
-     add <link rel="canonical" href="https://YOURDOMAIN/"> and og:url, and list the site in a sitemap. -->
+<link rel="canonical" href="https://fopvienna.at/">
+<!-- Social sharing (WhatsApp, Facebook, X, LinkedIn) -->
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://fopvienna.at/">
 <meta property="og:site_name" content="Festival of Praise Vienna">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Festival of Praise Vienna: a heart full of thanksgiving">
 <meta property="og:description" content="A quarterly gospel and praise music concert in Vienna. Next edition: 26 December 2026. Everyone is welcome.">
-<meta property="og:image" content="fop-logo-full-cut.jpg">
+<meta property="og:image" content="https://fopvienna.at/fop-logo-full-cut.jpg">
 <meta property="og:image:alt" content="Festival of Praise Vienna logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Festival of Praise Vienna: a heart full of thanksgiving">
 <meta name="twitter:description" content="A quarterly gospel and praise music concert in Vienna. Next edition: 26 December 2026. Everyone is welcome.">
-<meta name="twitter:image" content="fop-logo-full-cut.jpg">
+<meta name="twitter:image" content="https://fopvienna.at/fop-logo-full-cut.jpg">
 
 <!-- Search engines: tells Google this page is an event with a date and place -->
 <script type="application/ld+json">
@@ -40,7 +40,8 @@
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "inLanguage": "en",
-  "image": ["fop-logo-full-cut.jpg"],
+  "image": ["https://fopvienna.at/fop-logo-full-cut.jpg"],
+  "url": "https://fopvienna.at/",
   "location": {
     "@type": "Place",
     "name": "Kenyongasse 15",
@@ -122,6 +123,7 @@
     min-height:48px;padding:.75rem 1.5rem;border-radius:999px;
     background:var(--ember);color:#fff;font-weight:600;text-decoration:none;font-size:.95rem;
     border:1px solid transparent;transition:transform .2s,background .2s;
+    font-family:inherit;line-height:inherit;cursor:pointer;
   }
   .btn:hover{background:#ff6140;transform:translateY(-2px)}
   .btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
@@ -336,7 +338,7 @@
   /* Phones: one swipeable row instead of a stacked list. */
   @media(max-width:720px){
     .voices{
-      display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+      display:flex;gap:1rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;
       margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);padding-bottom:.25rem;
     }
     .voices::-webkit-scrollbar{display:none}

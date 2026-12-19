@@ -47,6 +47,12 @@
   .note footer{all:unset;display:block;margin-top:1rem;color:var(--gold);font-size:.85rem;letter-spacing:.04em}
   .empty{color:var(--muted);padding:2rem 0}
 </style>
+<script>
+/* Where the server lives. On the Railway address and on localhost the pages and the server are the same site, so the base is empty.
+   On fopvienna.at (pages hosted on Vercel) the requests go to the Railway server instead.
+   Once fopvienna.at points at Railway this is not needed: the old same-site /api/... calls (kept as comments below) can be switched back on. */
+var API_BASE = /(^|\.)railway\.app$|^localhost$|^127\./.test(location.hostname) ? '' : 'https://fop-production-b113f4d5.up.railway.app';
+</script>
 </head>
 <body>
 
@@ -120,7 +126,8 @@
     if(msg.value.trim().length<10){show('err','Please write at least a sentence.');return}
     if(!$('consent').checked){show('err','Please tick the box to say we may share it.');return}
     send.disabled=true;send.textContent='Sending…';
-    fetch('/api/thanksgivings',{method:'POST',headers:{'Content-Type':'application/json'},
+    // old (same-site): fetch('/api/thanksgivings',{
+    fetch(API_BASE+'/api/thanksgivings',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({name:$('name').value,city:$('city').value,message:msg.value,consent:true,website:$('website').value})})
     .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
     .then(function(res){
@@ -133,7 +140,8 @@
 
   // the wall (everything is inserted as plain text, never as HTML)
   var wall=$('wall'),empty=$('empty');
-  fetch('/api/thanksgivings').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+  // old (same-site): fetch('/api/thanksgivings').then
+  fetch(API_BASE+'/api/thanksgivings').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
     if(!list.length){empty.hidden=false;empty.textContent='No thanksgivings yet. Be the first to share one.';return}
     list.forEach(function(t){
       var n=document.createElement('article');n.className='note';

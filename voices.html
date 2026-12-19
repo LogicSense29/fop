@@ -41,6 +41,12 @@
   .voice p{color:var(--muted);font-size:.92rem}
   .voice .kind{color:var(--gold);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.25rem}
 </style>
+<script>
+/* Where the server lives. On the Railway address and on localhost the pages and the server are the same site, so the base is empty.
+   On fopvienna.at (pages hosted on Vercel) the requests go to the Railway server instead.
+   Once fopvienna.at points at Railway this is not needed: the old same-site /api/... calls (kept as comments below) can be switched back on. */
+var API_BASE = /(^|\.)railway\.app$|^localhost$|^127\./.test(location.hostname) ? '' : 'https://fop-production-b113f4d5.up.railway.app';
+</script>
 </head>
 <body>
 
@@ -106,7 +112,8 @@
     return a;
   }
 
-  fetch('/api/voices').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(items){
+  // old (same-site): fetch('/api/voices')
+  fetch(API_BASE+'/api/voices').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(items){
     if(!Array.isArray(items)||!items.length)return;
     list.innerHTML='';
     items.forEach(function(v){var c=card(v);list.appendChild(c);watch(c)});

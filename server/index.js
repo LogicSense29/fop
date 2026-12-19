@@ -45,6 +45,26 @@ app.use(helmet({
 app.use(express.json({ limit: '20kb' }));
 app.use(cookieParser());
 
+// Pages on fopvienna.at (hosted elsewhere) may call the PUBLIC routes below. The admin routes are never listed here,
+// so they stay same-site only. No cookies are shared: these routes need no login.
+const CORS_ORIGINS = ['https://fopvienna.at', 'https://www.fopvienna.at'];
+const CORS_PATHS = ['/api/voices', '/api/thanksgivings', '/api/subscribers'];
+app.use((req, res, next) => {
+  if (!CORS_PATHS.includes(req.path)) return next();
+  const o = req.get('origin');
+  if (o && CORS_ORIGINS.includes(o)) {
+    res.set({
+      'Access-Control-Allow-Origin': o,
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Max-Age': '600',
+      Vary: 'Origin',
+    });
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
+  }
+  next();
+});
+
 // ---------- helpers ----------
 const clean = (v, max) =>
   String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);

@@ -369,7 +369,9 @@
   .cal .lead{color:var(--muted);font-size:.95rem;margin-bottom:1.25rem}
   .cal .x{position:absolute;top:.6rem;right:.6rem;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:1.6rem;cursor:pointer;border-radius:50%}
   .cal .x:hover{color:var(--text)}
-  .cal-go{display:grid;gap:.6rem;margin-bottom:1.4rem}
+  .cal-go{display:grid;gap:.6rem}
+  .cal .step{color:var(--muted);font-size:.9rem;margin-bottom:.7rem}
+  .cal form{margin-bottom:1.2rem}
   .cal-go .btn{width:100%;justify-content:center;text-align:center}
   .cal hr{border:0;border-top:1px solid var(--line);margin:0 0 1.2rem}
   .cal label.l{display:block;font-size:.9rem;margin-bottom:.4rem}
@@ -508,6 +510,12 @@
     .btn{transition:none}
   }
 </style>
+<script>
+/* Where the server lives. On the Railway address and on localhost the pages and the server are the same site, so the base is empty.
+   On fopvienna.at (pages hosted on Vercel) the requests go to the Railway server instead.
+   Once fopvienna.at points at Railway this is not needed: the old same-site /api/... calls (kept as comments below) can be switched back on. */
+var API_BASE = /(^|\.)railway\.app$|^localhost$|^127\./.test(location.hostname) ? '' : 'https://fop-production-b113f4d5.up.railway.app';
+</script>
 </head>
 <body>
 
@@ -751,19 +759,20 @@
     <button class="x" type="button" id="calX" aria-label="Close">&times;</button>
     <h3 id="calTitle">Save the date</h3>
     <p class="lead">Saturday 26 December 2026, 5:00 PM (CET) · Kenyongasse 15, Vienna</p>
-    <div class="cal-go">
-      <a class="btn" id="calGoogle" target="_blank" rel="noopener"
-         href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Festival%20of%20Praise%20Vienna&amp;dates=20261226T160000Z/20261226T200000Z&amp;location=Kenyongasse%2015%2C%201070%20Wien%2C%20Austria&amp;details=A%20gospel%20and%20praise%20music%20gathering%20in%20Vienna.%20Everyone%20is%20welcome.%20Contact%3A%20fopvienna%40gmail.com">Google Calendar</a>
-      <a class="btn ghost" id="calIcs" href="festival-of-praise-vienna.ics" download="festival-of-praise-vienna.ics">Apple, Outlook or other (.ics)</a>
-    </div>
-    <hr>
     <form id="calForm" novalidate>
-      <label class="l" for="calEmail">Want a reminder and updates? <span style="color:var(--muted)">(optional)</span></label>
+      <label class="l" for="calEmail">Your email, for a reminder and updates <span style="color:var(--muted)">(optional)</span></label>
       <input type="email" id="calEmail" maxlength="200" autocomplete="email" placeholder="you@example.com">
       <div class="trap" aria-hidden="true"><label for="calWeb">Leave this empty</label><input type="text" id="calWeb" tabindex="-1" autocomplete="off"></div>
       <label class="consent"><input type="checkbox" id="calConsent"> <span>Yes, you may email me about Festival of Praise Vienna. I can unsubscribe at any time.</span></label>
       <div class="note" id="calNote" role="status"></div>
     </form>
+    <hr>
+    <p class="step">Then add it to your calendar:</p>
+    <div class="cal-go">
+      <a class="btn" id="calGoogle" target="_blank" rel="noopener"
+         href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Festival%20of%20Praise%20Vienna&amp;dates=20261226T160000Z/20261226T200000Z&amp;location=Kenyongasse%2015%2C%201070%20Wien%2C%20Austria&amp;details=A%20gospel%20and%20praise%20music%20gathering%20in%20Vienna.%20Everyone%20is%20welcome.%20Contact%3A%20fopvienna%40gmail.com">Google Calendar</a>
+      <a class="btn ghost" id="calIcs" href="festival-of-praise-vienna.ics" download="festival-of-praise-vienna.ics">Apple, Outlook or other (.ics)</a>
+    </div>
   </div>
 </dialog>
 
@@ -834,7 +843,8 @@
     }
 
     // Use the live list when the server has one; otherwise the cards already on the page stay.
-    fetch('/api/voices').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    // old (same-site): fetch('/api/voices')
+    fetch(API_BASE+'/api/voices').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
       if(Array.isArray(list)&&list.length){
         grid.innerHTML='';
         list.slice(0,SHOW).forEach(function(v){grid.appendChild(card(v))});
@@ -981,7 +991,8 @@
     function save(){
       var v=email.value.trim();
       if(!v)return;
-      fetch('/api/subscribers',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
+      // old (same-site): fetch('/api/subscribers',
+      fetch(API_BASE+'/api/subscribers',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
         body:JSON.stringify({email:v,consent:true,website:web.value})})
         .then(function(r){return r.json().catch(function(){return {}}).then(function(j){
           if(r.ok)say('Thank you, your email is saved. See you on 26 December.');

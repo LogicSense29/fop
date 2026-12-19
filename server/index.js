@@ -7,7 +7,7 @@ const rateLimit = require('express-rate-limit');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const multer = require('multer');
-const { query } = require('./db');
+const { query, SCHEMA } = require('./db');
 const storage = require('./storage');
 
 const PROD = process.env.NODE_ENV === 'production';
@@ -279,4 +279,15 @@ app.use((err, req, res, next) => {
 });
 
 const port = parseInt(process.env.PORT, 10) || 3000;
-app.listen(port, () => console.log(`FOP Vienna running on port ${port}`));
+
+// On start, create any missing fop_ tables (the same "create if missing" step as npm run setup).
+// It never changes or deletes existing tables or data. If it fails, the error is logged and the site still starts.
+(async () => {
+  try {
+    await query(SCHEMA);
+    console.log('fop_ tables checked.');
+  } catch (e) {
+    console.error('Could not check or create the fop_ tables:', e.message);
+  }
+  app.listen(port, () => console.log(`FOP Vienna running on port ${port}`));
+})();

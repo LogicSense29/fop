@@ -359,6 +359,8 @@
       box-shadow:0 14px 30px rgba(0,0,0,.35);will-change:transform;cursor:grab;touch-action:pan-y;
     }
     .voices.deck .voice.drag{cursor:grabbing}
+    /* A card thrown off to the side must not widen the page */
+    #voices{overflow-x:hidden;overflow-x:clip}
     .voices.deck .voice-photo,.voices.deck .voice .ph{margin-bottom:.8rem;pointer-events:none;-webkit-user-drag:none}
     .voices.deck .voice h3,.voices.deck .voice p{padding-inline:.3rem}
   }
@@ -677,7 +679,7 @@ var API_BASE = /(^|\.)railway\.app$|^localhost$|^127\./.test(location.hostname) 
         </article>
       </div>
       <div class="more-wrap">
-        <a class="btn ghost" id="voicesMore" href="voices.html">See more</a>
+        <a class="btn ghost" id="voicesMore" href="voices.html">See all in List</a>
       </div>
     </div>
   </section>

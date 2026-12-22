@@ -346,6 +346,22 @@
     .voice .ph,.voice-photo{aspect-ratio:4/5}
   }
   .voice[hidden]{display:none}
+  /* Phones: the first three voices as a stacked deck (Tinder-style). Added by script, so
+     without it the swipeable row above still works. */
+  @media(max-width:720px){
+    .voices.deck{
+      display:grid;overflow:visible;scroll-snap-type:none;margin-inline:0;padding:0 0 3.6rem;
+      grid-template-columns:minmax(0,1fr);justify-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+    }
+    .voices.deck .voice{
+      grid-area:1/1;flex:none;width:min(78vw,320px);max-width:none;box-sizing:border-box;
+      background:var(--card);border:1px solid rgba(226,174,78,.35);border-radius:var(--radius);padding:.7rem .7rem 1rem;
+      box-shadow:0 14px 30px rgba(0,0,0,.35);will-change:transform;cursor:grab;touch-action:pan-y;
+    }
+    .voices.deck .voice.drag{cursor:grabbing}
+    .voices.deck .voice-photo,.voices.deck .voice .ph{margin-bottom:.8rem;pointer-events:none;-webkit-user-drag:none}
+    .voices.deck .voice h3,.voices.deck .voice p{padding-inline:.3rem}
+  }
   .voice-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);margin-bottom:1rem;border:1px solid var(--line);display:block}
   @media(max-width:720px){.voice-photo{aspect-ratio:1/1}}
   .more-wrap{text-align:center;margin-top:2.5rem}
@@ -641,23 +657,23 @@ var API_BASE = /(^|\.)railway\.app$|^localhost$|^127\./.test(location.hostname) 
       <div class="reveal">
         <p class="chapter-no">Chapter three</p>
         <h2>The voices that carry it.</h2>
-        <div class="prose"><p>Ministers and artists who had shown at recent editions.</p></div>
+        <div class="prose"><p>Ministers, Artists and Guests who had shown at recent editions.</p></div>
       </div>
       <div class="voices" id="voicesGrid">
         <article class="voice reveal">
           <div class="ph" role="img" aria-label="Placeholder: photo of Minister Angela Imasogie"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo placeholder</b></div></div>
           <h3>Minister Angela Imasogie</h3>
-          <p>ORI Worship · Divine Light Gospel Band</p>
+          <!-- <p>ORI Worship · Divine Light Gospel Band</p> -->
         </article>
         <article class="voice reveal">
           <div class="ph" role="img" aria-label="Placeholder: photo of Tosin Moses"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo placeholder</b></div></div>
           <h3>Tosin Moses</h3>
-          <p>Gospel artist</p>
+          <!-- <p>Gospel artist</p> -->
         </article>
         <article class="voice reveal">
           <div class="ph" role="img" aria-label="Placeholder: photo of Marcus Schuh"><div><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><circle cx="24" cy="24" r="7"/></svg><b>Photo placeholder</b></div></div>
           <h3>Marcus Schuh</h3>
-          <p>Austrian singer-songwriter</p>
+          <!-- <p>Austrian singer-songwriter</p> -->
         </article>
       </div>
       <div class="more-wrap">
@@ -847,11 +863,114 @@ var API_BASE = /(^|\.)railway\.app$|^localhost$|^127\./.test(location.hostname) 
     fetch(API_BASE+'/api/voices').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
       if(Array.isArray(list)&&list.length){
         grid.innerHTML='';
-        list.slice(0,SHOW).forEach(function(v){grid.appendChild(card(v))});
+        // Every voice is added. Desktop shows the first three (the rest stay hidden);
+        // on phones the whole list is in the swipeable deck.
+        list.forEach(function(v,i){
+          var c=card(v);
+          if(i>=SHOW){c.className+=' extra';c.hidden=true}
+          grid.appendChild(c);
+        });
         // Nothing more to see: hide the link
         if(more&&list.length<=SHOW)more.parentNode.hidden=true;
+        deck.init();
       }
     }).catch(function(){});
+
+    // ---- Phone deck: stacked cards, swipe left/right, and it swipes itself through the three once ----
+    var deck=(function(){
+      var mq=window.matchMedia('(max-width:720px)');
+      var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+      var cards=[],timer=null,autoDone=0,touched=false,visible=false,busy=false,io=null;
+      var STEP=18,SCALE=.05,AUTO=3; // AUTO: how many times it swipes itself before the visitor takes over
+
+      function place(c,i,animate){
+        c.style.transition=animate?'transform .35s ease,opacity .35s ease':'none';
+        c.style.zIndex=String(cards.length-i);
+        // Cards behind are tilted alternately and sit lower, so their edges show past the front card
+        c.style.transform=i===0?'':'translateY('+(i*STEP)+'px) rotate('+(i%2?-4:4)+'deg) scale('+(1-i*SCALE)+')';
+        c.style.opacity=i>2?'0':'1';
+      }
+      function layout(animate){cards.forEach(function(c,i){place(c,i,animate)})}
+
+      // Throw the top card off to one side, then tuck it at the back of the deck.
+      function fling(dir){
+        if(busy||cards.length<2)return;
+        busy=true;
+        var c=cards[0];
+        c.style.transition=reduce?'none':'transform .38s ease,opacity .38s ease';
+        c.style.transform='translateX('+(dir*130)+'%) rotate('+(dir*14)+'deg)';
+        c.style.opacity='0';
+        cards.slice(1).forEach(function(k,i){place(k,i,!reduce)});
+        setTimeout(function(){
+          cards.push(cards.shift());
+          place(cards[cards.length-1],cards.length-1,false);
+          layout(false);
+          busy=false;
+        },reduce?0:400);
+      }
+
+      function stopAuto(){if(timer){clearInterval(timer);timer=null}}
+      function startAuto(){
+        if(timer||touched||reduce||!visible||autoDone>=AUTO)return;
+        timer=setInterval(function(){
+          if(touched||!visible||autoDone>=AUTO){stopAuto();return}
+          fling(autoDone%2?1:-1);
+          autoDone++;
+        },2400);
+      }
+
+      var startX=0,dx=0,dragging=false;
+      function down(e){
+        if(!grid.classList.contains('deck')||busy||cards.length<2)return;
+        if(e.button!==undefined&&e.button!==0)return;
+        dragging=true;touched=true;stopAuto();startX=e.clientX;dx=0;
+        cards[0].classList.add('drag');cards[0].style.transition='none';
+        try{grid.setPointerCapture(e.pointerId)}catch(_){}
+      }
+      function move(e){
+        if(!dragging)return;
+        dx=e.clientX-startX;
+        cards[0].style.transform='translateX('+dx+'px) rotate('+(dx/18)+'deg)';
+      }
+      function up(){
+        if(!dragging)return;
+        dragging=false;cards[0].classList.remove('drag');
+        if(Math.abs(dx)>70)fling(dx>0?1:-1);
+        else place(cards[0],0,true);
+        dx=0;
+      }
+      grid.addEventListener('pointerdown',down);
+      grid.addEventListener('pointermove',move);
+      grid.addEventListener('pointerup',up);
+      grid.addEventListener('pointercancel',up);
+
+      function apply(){
+        stopAuto();
+        cards=[].slice.call(grid.children);
+        if(mq.matches&&cards.length>1){
+          grid.classList.add('deck');
+          layout(false);
+          startAuto();
+        }else{
+          grid.classList.remove('deck');
+          cards.forEach(function(c){c.style.cssText=''});
+        }
+      }
+      function init(){
+        autoDone=0;touched=false;busy=false;
+        apply();
+        if(!io&&'IntersectionObserver' in window){
+          io=new IntersectionObserver(function(en){
+            visible=en[0].isIntersecting;
+            if(visible)startAuto();else stopAuto();
+          },{threshold:.6});
+          io.observe(grid);
+        }
+      }
+      if(mq.addEventListener)mq.addEventListener('change',apply);
+      return {init:init};
+    })();
+    deck.init();
   })();
 
   // Chapter two video: load it and autoplay (muted) the first time it scrolls into view

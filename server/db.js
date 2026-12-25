@@ -50,6 +50,18 @@ CREATE TABLE IF NOT EXISTS fop_subscribers (
   source TEXT NOT NULL DEFAULT 'calendar',
   consent_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS fop_volunteers (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT,
+  city TEXT,
+  teams TEXT,
+  message TEXT,
+  status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new','contacted','archived')),
+  consent_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS fop_volunteers_status_idx ON fop_volunteers (status, consent_at DESC);
 `;
 
 module.exports = { pool, SCHEMA, query: (t, p) => pool.query(t, p) };

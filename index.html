@@ -552,7 +552,7 @@ var API_BASE = /(^|\.)railway\.app$|^localhost$|^127\./.test(location.hostname) 
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r="1" fill="currentColor" stroke="none"/></svg>
         </a>
       </div>
-      <a class="btn" href="https://wa.me/436601691181?text=Hello%2C%20I%27d%20like%20to%20join%20the%20Festival%20of%20Praise%20Vienna%20family." target="_blank" rel="noopener" aria-label="Join the family on WhatsApp">Join<span class="us" aria-hidden="true">&nbsp;the family</span></a>
+      <a class="btn" href="volunteer.html" aria-label="Volunteer with us">Volunteer<span class="us" aria-hidden="true">&nbsp;with us</span></a>
     </nav>
   </div>
 </header>
@@ -724,7 +724,8 @@ var API_BASE = /(^|\.)railway\.app$|^localhost$|^127\./.test(location.hostname) 
         <img class="pic c reveal" src="fop-6.jpg" width="960" height="720" loading="lazy" decoding="async" alt="A man in an orange shirt clapping and smiling among the congregation" style="object-position:50% 40%">
         <img class="pic d reveal" src="fop-9.webp" width="1070" height="716" loading="lazy" decoding="async" alt="A woman in blue lace raising her hand in praise, with singers in traditional dress on stage behind her" style="object-position:25% 20%">
         <img class="pic e reveal" src="fop-7.jpg" width="720" height="714" loading="lazy" decoding="async" alt="Two people shaking hands and holding an award in a bright, leafy room">
-        <video class="pic f reveal" id="momentsVideo" muted loop playsinline preload="metadata" aria-label="Video from a past Festival of Praise night">
+        <!-- poster: this picture shows until the video plays, and stays if the browser cannot play either file -->
+        <video class="pic f reveal" id="momentsVideo" muted loop playsinline preload="metadata" poster="fop-1.jpg" style="object-position:50% 38%" aria-label="Video from a past Festival of Praise night">
           <source src="fop-video-1.webm" type="video/webm">
           <!-- iPhones and older Safari cannot play .webm: they use this one (H.264 .mp4) -->
           <source src="fop-video-1.mp4" type="video/mp4">
@@ -766,6 +767,7 @@ var API_BASE = /(^|\.)railway\.app$|^localhost$|^127\./.test(location.hostname) 
       <div class="cta">
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kenyongasse+15+1070+Wien" target="_blank" rel="noopener">Get directions</a>
         <a class="btn ghost" href="thanksgiving.html">Share your thanksgiving</a>
+        <a class="btn ghost" href="volunteer.html">Volunteer with us</a>
       </div>
     </div>
   </section>

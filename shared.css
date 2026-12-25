@@ -36,7 +36,7 @@ h2{font-size:clamp(2rem,5vw,3.4rem);max-width:18ch}
 .btn.danger:hover{background:rgba(240,80,47,.12)}
 
 label{display:block;font-size:.85rem;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:.4rem}
-input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{
+input[type=text],input[type=email],input[type=tel],input[type=password],input[type=number],select,textarea{
   width:100%;font:inherit;color:var(--text);background:#120d0b;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 textarea{min-height:140px;resize:vertical}
@@ -51,3 +51,6 @@ footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn{transition:none}}
+
+/* Phones: the header button says just "Back" */
+@media(max-width:720px){.topbar .btn .us{display:none}}

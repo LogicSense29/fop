@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer — Festival of Praise Vienna</title>
+<meta name="description" content="Serve at the Festival of Praise Vienna. Tell us where you would like to help and our team will be in touch.">
+<meta name="theme-color" content="#0d0a09">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/jpeg" href="fop-logo-cut.jpg">
+<link rel="apple-touch-icon" href="fop-logo-cut.jpg">
+<link rel="canonical" href="https://fopvienna.at/volunteer">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fopvienna.at/volunteer">
+<meta property="og:site_name" content="Festival of Praise Vienna">
+<meta property="og:title" content="Volunteer | Festival of Praise Vienna">
+<meta property="og:description" content="Serve at the Festival of Praise Vienna. Tell us where you would like to help.">
+<meta property="og:image" content="https://fopvienna.at/fop-logo-full-cut.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .intro{padding-block:clamp(3rem,8vw,6rem) 2rem;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,6vw,5rem);align-items:end}
+  .intro .chapter-no{grid-column:1;grid-row:1}
+  .intro h2{grid-column:1;grid-row:2}
+  .intro .prose{grid-column:2;grid-row:1 / span 2;align-self:end;font-size:clamp(1.05rem,1.5vw,1.25rem)}
+  @media(max-width:820px){.intro{display:block;padding-bottom:0}.intro h2{margin-bottom:1.25rem}}
+
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(1.25rem,4vw,2.25rem);
+    width:100%;margin-top:2rem;margin-bottom:clamp(3rem,8vw,5rem);position:relative}
+  @media(max-width:820px){.form-card{margin-top:1.25rem}}
+  .form-card[hidden]{display:none}
+  .done{outline:none}
+  .done h3{font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:.6rem}
+  .done .lead{color:var(--muted);font-size:1.05rem;margin-bottom:1.2rem}
+  #joinBox{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.1rem}
+  @media(max-width:620px){.row{grid-template-columns:1fr}}
+  .field{margin-bottom:1.1rem}
+  .row .field{margin-bottom:0}
+  .opt{text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)}
+  .count{float:right;color:var(--muted);font-size:.8rem;letter-spacing:0;text-transform:none;font-weight:400}
+  /* drop-down with tick boxes, so several areas can be picked */
+  .dd{position:relative}
+  .dd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:48px;text-align:left;
+    font:inherit;color:var(--text);background:#120d0b;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;cursor:pointer}
+  .dd-btn:focus-visible,.dd-btn[aria-expanded="true"]{outline:none;border-color:var(--gold)}
+  .dd-btn.empty{color:var(--muted)}
+  .dd-btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+  .dd-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .dd-menu{position:absolute;left:0;right:0;top:calc(100% + .35rem);z-index:20;max-height:300px;overflow-y:auto;
+    background:#120d0b;border:1px solid var(--gold);border-radius:12px;padding:0;box-shadow:0 16px 36px rgba(0,0,0,.5)}
+  .dd-menu[hidden]{display:none}
+  .dd-list{padding:.35rem}
+  .dd-foot{position:sticky;bottom:0;padding:.5rem .6rem;background:#120d0b;border-top:1px solid var(--line);display:flex;justify-content:flex-end;border-radius:0 0 12px 12px}
+  .team{display:flex;gap:.7rem;align-items:center;min-height:46px;padding:.4rem .7rem;border-radius:8px;cursor:pointer;
+    text-transform:none;letter-spacing:0;font-weight:400;font-size:.95rem;color:var(--text);margin:0}
+  .team:hover,.team:has(input:focus-visible){background:rgba(226,174,78,.1)}
+  .team input{width:20px;height:20px;accent-color:var(--ember);flex:none;margin:0}
+  .consent{display:flex;gap:.7rem;align-items:flex-start;margin:1.2rem 0 1.5rem;color:var(--muted);font-size:.92rem}
+  .consent input{width:20px;height:20px;margin-top:.2rem;accent-color:var(--ember);flex:none}
+</style>
+<script>
+/* Where the server lives. On the Railway address and on localhost the pages and the server are the same site, so the base is empty.
+   On fopvienna.at (pages hosted on Vercel) the requests go to the Railway server instead. */
+var API_BASE = /(^|\.)railway\.app$|^localhost$|^127\./.test(location.hostname) ? '' : 'https://fop-production-b113f4d5.up.railway.app';
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="/" aria-label="Festival of Praise Vienna, home"><img src="fop-logo-full-cut.jpg" alt="Festival of Praise — Sweet Psalmist Vienna"></a>
+    <a class="btn ghost small" href="/" aria-label="Back to home">Back<span class="us"> to home</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro reveal">
+    <p class="chapter-no">Volunteer</p>
+    <h2>Come and serve with us.</h2>
+    <div class="prose"><p>Tell us a little about yourself and where you would like to help, and someone from our team will get in touch.</p></div>
+  </div>
+
+  <form class="form-card reveal" id="form" novalidate>
+    <div class="row">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" maxlength="100" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" maxlength="200" autocomplete="email" required>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="phone">Phone <span class="opt">(optional)</span></label>
+        <input type="tel" id="phone" maxlength="25" autocomplete="tel" inputmode="tel" placeholder="+43 660 1234567">
+      </div>
+      <div class="field">
+        <label for="city">City <span class="opt">(optional)</span></label>
+        <input type="text" id="city" maxlength="60" placeholder="Vienna">
+      </div>
+    </div>
+    <div class="field">
+      <label id="ddLabel" for="ddBtn">Where would you like to help? <span class="opt">(pick any)</span></label>
+      <div class="dd" id="dd">
+        <button type="button" class="dd-btn empty" id="ddBtn" aria-haspopup="true" aria-expanded="false" aria-controls="ddMenu">
+          <span id="ddText">Choose one or more</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="dd-menu" id="ddMenu" role="group" aria-labelledby="ddLabel" hidden>
+          <div class="dd-list">
+          <label class="team"><input type="checkbox" value="Welcome &amp; ushering"> Welcome &amp; ushering</label>
+          <label class="team"><input type="checkbox" value="Setup &amp; logistics"> Setup &amp; logistics</label>
+          <label class="team"><input type="checkbox" value="Media &amp; photography"> Media &amp; photography</label>
+          <label class="team"><input type="checkbox" value="Media &amp; Videography"> Media &amp; Videography</label>
+          <label class="team"><input type="checkbox" value="Sounding"> Sounding</label>
+          <label class="team"><input type="checkbox" value="Music &amp; stage"> Music &amp; stage</label>
+          <label class="team"><input type="checkbox" value="Prayer"> Prayer</label>
+          <label class="team"><input type="checkbox" value="Food &amp; hospitality"> Food &amp; hospitality</label>
+          <label class="team"><input type="checkbox" value="Anywhere I am needed"> Anywhere I am needed</label>
+          </div>
+          <div class="dd-foot"><button type="button" class="btn small" id="ddDone">Done</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="message">Anything we should know? <span class="opt">(optional)</span> <span class="count" id="count">0 / 600</span></label>
+      <textarea id="message" maxlength="600" placeholder="Your experience, the days you are free, languages you speak…"></textarea>
+    </div>
+    <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+    <label class="consent" style="text-transform:none;letter-spacing:0;font-weight:400">
+      <input type="checkbox" id="consent">
+      <span>I am happy for the Festival of Praise team to contact me about volunteering, using the details above. They are only seen by the team.</span>
+    </label>
+    <button class="btn" id="send" type="submit">Send my details</button>
+    <div id="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <!-- Shown in place of the form once the details are sent -->
+  <section class="form-card done" id="done" tabindex="-1" aria-live="polite" hidden>
+    <h3>Thank you.</h3>
+    <p class="lead">We have your details and someone from the team will be in touch.</p>
+    <div id="joinBox" hidden>
+      <p class="lead">One more step: join the volunteers&rsquo; WhatsApp group to hear what is happening first.</p>
+      <a class="btn" id="joinLink" href="#" target="_blank" rel="noopener">Join the WhatsApp group</a>
+    </div>
+    <p class="hint" style="margin-top:1.5rem">Need to change something you sent? Email <a href="mailto:fopvienna@gmail.com" style="color:var(--gold)">fopvienna@gmail.com</a> and we will update it.</p>
+    <button class="btn ghost small" id="again" type="button" style="margin-top:1rem">Sign up someone else</button>
+  </section>
+</main>
+
+<footer><div class="wrap">Festival of Praise Vienna · #FOPVienna</div></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  // The volunteers' WhatsApp group invite link. Paste it between the quotes; while it is empty no button is shown.
+  var WHATSAPP_URL='https://chat.whatsapp.com/GVd7tk5q7BFC0oLJPq75Gb?s=cl&p=a&iam=2';
+  var form=$('form'),msg=$('message'),count=$('count'),status=$('status'),send=$('send'),done=$('done');
+  // "Sign up someone else" brings the form back, empty
+  $('again').addEventListener('click',function(){done.hidden=true;form.hidden=false;status.innerHTML='';$('name').focus()});
+
+  // reveal on scroll
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+    els.forEach(function(e){io.observe(e)});
+  }else{els.forEach(function(e){e.classList.add('in')})}
+
+  msg.addEventListener('input',function(){count.textContent=msg.value.length+' / 600'});
+
+  // Phone: always starts with +, digits and spaces only (the country code is needed so the team can reach people abroad)
+  var phone=$('phone');
+  phone.addEventListener('focus',function(){if(!phone.value)phone.value='+'});
+  phone.addEventListener('input',function(){
+    var d=phone.value.replace(/[^\d\s-]/g,'').replace(/^\s+/,'');
+    phone.value=d||phone.value.indexOf('+')===0?'+'+d:'';
+  });
+  phone.addEventListener('blur',function(){if(phone.value==='+')phone.value=''});
+
+  // Areas drop-down
+  var ddBtn=$('ddBtn'),ddMenu=$('ddMenu'),ddText=$('ddText');
+  function ddBoxes(){return [].slice.call(ddMenu.querySelectorAll('input:checked'))}
+  function ddRefresh(){
+    var v=ddBoxes().map(function(i){return i.value});
+    ddText.textContent=!v.length?'Choose one or more':v.length<3?v.join(', '):v.length+' areas chosen';
+    ddBtn.classList.toggle('empty',!v.length);
+  }
+  function ddOpen(o){
+    ddMenu.hidden=!o;ddBtn.setAttribute('aria-expanded',String(o));
+    if(o)ddMenu.scrollIntoView({block:'nearest',behavior:'smooth'}); // keep the Done button on screen
+  }
+  ddBtn.addEventListener('click',function(){ddOpen(ddMenu.hidden)});
+  ddMenu.addEventListener('change',ddRefresh);
+  $('ddDone').addEventListener('click',function(){ddOpen(false);ddBtn.focus()});
+  // Tabbing away from the list closes it too
+  $('dd').addEventListener('focusout',function(e){if(e.relatedTarget&&!$('dd').contains(e.relatedTarget))ddOpen(false)});
+  document.addEventListener('click',function(e){if(!$('dd').contains(e.target))ddOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ddMenu.hidden){ddOpen(false);ddBtn.focus()}});
+  function show(kind,text){status.innerHTML='';var d=document.createElement('div');d.className='msg '+kind;d.textContent=text;status.appendChild(d)}
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    status.innerHTML='';
+    var email=$('email').value.trim();
+    if(!$('name').value.trim()){show('err','Please tell us your name.');return}
+    if(!/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/.test(email)){show('err','That email does not look right.');return}
+    if(!$('consent').checked){show('err','Please tick the box to say we may contact you.');return}
+    var ph=phone.value.trim();if(ph==='+')ph='';
+    if(ph&&!/^\+\d[\d\s-]{6,18}$/.test(ph)){show('err','Please write the phone number with its country code, like +43 660 1234567.');return}
+    var teams=ddBoxes().map(function(i){return i.value});
+    send.disabled=true;send.textContent='Sending…';
+    fetch(API_BASE+'/api/volunteers',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:$('name').value,email:email,phone:ph,city:$('city').value,teams:teams,message:msg.value,consent:true,website:$('website').value})})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+    .then(function(res){
+      if(res.ok){
+        form.reset();count.textContent='0 / 600';ddRefresh();
+        // The form steps aside and the thank-you takes its place
+        form.hidden=true;done.hidden=false;
+        if(/^https:\/\/chat\.whatsapp\.com\//.test(WHATSAPP_URL)){
+          $('joinLink').href=WHATSAPP_URL;$('joinBox').hidden=false;
+        }
+        done.scrollIntoView({behavior:'smooth',block:'start'});
+        done.focus({preventScroll:true});
+      }
+      else{show('err',res.j.error||'Something went wrong. Please try again.')}
+    })
+    .catch(function(){show('err','We could not reach the server. Please try again in a moment.')})
+    .finally(function(){send.disabled=false;send.textContent='Send my details'});
+  });
+})();
+</script>
+</body>
+</html>

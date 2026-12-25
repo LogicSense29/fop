@@ -48,7 +48,7 @@ app.use(cookieParser());
 // Pages on fopvienna.at (hosted elsewhere) may call the PUBLIC routes below. The admin routes are never listed here,
 // so they stay same-site only. No cookies are shared: these routes need no login.
 const CORS_ORIGINS = ['https://fopvienna.at', 'https://www.fopvienna.at'];
-const CORS_PATHS = ['/api/voices', '/api/thanksgivings', '/api/subscribers'];
+const CORS_PATHS = ['/api/voices', '/api/thanksgivings', '/api/subscribers', '/api/volunteers'];
 app.use((req, res, next) => {
   if (!CORS_PATHS.includes(req.path)) return next();
   const o = req.get('origin');
@@ -128,6 +128,32 @@ app.post('/api/subscribers', subLimiter, wrap(async (req, res) => {
   res.json({ ok: true });
 }));
 
+// Volunteer sign-up. Never public to read: only the admin can see these details.
+const TEAMS = ['Welcome & ushering', 'Setup & logistics', 'Media & photography', 'Media & Videography', 'Sounding', 'Music & stage', 'Prayer', 'Food & hospitality', 'Anywhere I am needed'];
+const volLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false,
+  message: { error: 'Too many tries from this device. Please try again later.' } });
+app.post('/api/volunteers', volLimiter, wrap(async (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true });
+  const name = clean(b.name, 100);
+  const email = clean(b.email, 200).toLowerCase();
+  const phone = clean(b.phone, 40);
+  const city = clean(b.city, 60);
+  const message = clean(b.message, 600);
+  const teams = (Array.isArray(b.teams) ? b.teams : []).filter((t) => TEAMS.includes(t)).slice(0, TEAMS.length);
+  if (!name) return res.status(400).json({ error: 'Please tell us your name.' });
+  if (!/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/.test(email)) return res.status(400).json({ error: 'That email does not look right.' });
+  if (phone && !/^\+\d[\d\s-]{6,18}$/.test(phone)) return res.status(400).json({ error: 'Please write the phone number with its country code, like +43 660 1234567.' });
+  if (b.consent !== true) return res.status(400).json({ error: 'Please tick the box to say we may contact you.' });
+  // One entry per email. A repeat is ignored but still answered "ok", so nobody can probe which emails have signed up,
+  // and nobody can overwrite someone else's details by typing their email.
+  await query(
+    `INSERT INTO fop_volunteers (name, email, phone, city, teams, message)
+     SELECT $1,$2,$3,$4,$5,$6 WHERE NOT EXISTS (SELECT 1 FROM fop_volunteers WHERE email = $2)`,
+    [name, email, phone || null, city || null, teams.join(', ') || null, message || null]);
+  res.json({ ok: true });
+}));
+
 app.get('/api/voices', wrap(async (req, res) => {
   const { rows } = await query(
     `SELECT id, name, role, kind, photo_url FROM fop_voices
@@ -199,6 +225,33 @@ app.delete('/api/admin/subscribers/:id', requireAdmin, sameOrigin, wrap(async (r
   res.json({ ok: true });
 }));
 
+app.get('/api/admin/volunteers', requireAdmin, wrap(async (req, res) => {
+  const { rows } = await query(
+    `SELECT id, name, email, phone, city, teams, message, status, consent_at FROM fop_volunteers
+     ORDER BY (status = 'archived'), consent_at DESC LIMIT 2000`);
+  res.json(rows);
+}));
+
+app.get('/api/admin/volunteers.csv', requireAdmin, wrap(async (req, res) => {
+  const { rows } = await query('SELECT name, email, phone, city, teams, message, status, consent_at FROM fop_volunteers ORDER BY consent_at DESC');
+  const cell = (v) => { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const csv = ['name,email,phone,city,teams,message,status,signed_up',
+    ...rows.map((r) => [r.name, r.email, r.phone, r.city, r.teams, r.message, r.status, new Date(r.consent_at).toISOString()].map(cell).join(','))].join('\r\n');
+  res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="fop-volunteers.csv"', 'Cache-Control': 'no-store' }).send(csv);
+}));
+
+app.patch('/api/admin/volunteers/:id', requireAdmin, sameOrigin, wrap(async (req, res) => {
+  const status = req.body && req.body.status;
+  if (!['new', 'contacted', 'archived'].includes(status)) return res.status(400).json({ error: 'Bad status.' });
+  const { rowCount } = await query('UPDATE fop_volunteers SET status=$1 WHERE id=$2', [status, parseInt(req.params.id, 10)]);
+  res.json({ ok: rowCount === 1 });
+}));
+
+app.delete('/api/admin/volunteers/:id', requireAdmin, sameOrigin, wrap(async (req, res) => {
+  await query('DELETE FROM fop_volunteers WHERE id=$1', [parseInt(req.params.id, 10)]);
+  res.json({ ok: true });
+}));
+
 app.get('/api/admin/voices', requireAdmin, wrap(async (req, res) => {
   const { rows } = await query('SELECT id, name, role, kind, photo_url, sort, visible FROM fop_voices ORDER BY sort ASC, id ASC');
   res.json(rows);
@@ -253,7 +306,7 @@ app.delete('/api/admin/voices/:id', requireAdmin, sameOrigin, wrap(async (req, r
 }));
 
 // ---------- pages and files ----------
-const PAGES = { '/': 'index.html', '/thanksgiving': 'thanksgiving.html', '/voices': 'voices.html','/admin': 'admin.html' };
+const PAGES = { '/': 'index.html', '/thanksgiving': 'thanksgiving.html', '/voices': 'voices.html', '/volunteer': 'volunteer.html', '/admin': 'admin.html' };
 app.get(Object.keys(PAGES), (req, res) => {
   if (req.path === '/admin') res.set('Cache-Control', 'no-store');
   res.sendFile(path.join(ROOT, PAGES[req.path]));

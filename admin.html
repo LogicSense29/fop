@@ -72,6 +72,7 @@
       <button class="tab" role="tab" id="tabT" aria-selected="true" type="button">Thanksgivings</button>
       <button class="tab" role="tab" id="tabV" aria-selected="false" type="button">Ministers &amp; guests</button>
       <button class="tab" role="tab" id="tabS" aria-selected="false" type="button">Subscribers</button>
+      <button class="tab" role="tab" id="tabU" aria-selected="false" type="button">Volunteers</button>
     </div>
 
     <!-- Thanksgivings -->
@@ -115,6 +116,15 @@
       </div>
       <div id="listS"></div>
     </div>
+
+    <!-- Volunteers -->
+    <div id="paneU" hidden>
+      <div class="actions" style="margin-bottom:1rem;align-items:center">
+        <a class="btn small" href="/api/admin/volunteers.csv" download>Download spreadsheet (CSV)</a>
+        <span class="meta" id="volCount"></span>
+      </div>
+      <div id="listU"></div>
+    </div>
   </section>
 
 </main>
@@ -151,11 +161,40 @@
 
   // tabs
   function tab(which){
-    ['t','v','s'].forEach(function(k){
+    ['t','v','s','u'].forEach(function(k){
       $('tab'+k.toUpperCase()).setAttribute('aria-selected',k===which);
       $('pane'+k.toUpperCase()).hidden=k!==which;
     });
     if(which==='s')loadS();
+    if(which==='u')loadU();
+  }
+  $('tabU').addEventListener('click',function(){tab('u')});
+
+  // ---------- volunteers ----------
+  function setVol(id,s){api('/api/admin/volunteers/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:s})}).then(loadU).catch(function(e){alert(e.message)})}
+  function loadU(){
+    api('/api/admin/volunteers').then(function(rows){
+      var box=$('listU');box.innerHTML='';
+      var fresh=rows.filter(function(r){return r.status==='new'}).length;
+      $('volCount').textContent=rows.length+' '+(rows.length===1?'person':'people')+(fresh?' · '+fresh+' new':'');
+      if(!rows.length){box.appendChild(el('p','empty','No volunteers yet.'));return}
+      rows.forEach(function(r){
+        var it=el('article','item');
+        it.appendChild(el('p','text',r.name));
+        it.appendChild(el('p','meta',[r.email,r.phone,r.city].filter(Boolean).join(' · ')));
+        if(r.teams)it.appendChild(el('p','meta','Would like to help with: '+r.teams));
+        if(r.message)it.appendChild(el('p','text',r.message));
+        it.appendChild(el('p','meta',(r.status==='new'?'New':r.status==='contacted'?'Contacted':'Archived')+' · signed up '+new Date(r.consent_at).toLocaleString()));
+        var a=el('div','actions');
+        var mail=el('a','btn small','Email');mail.href='mailto:'+r.email;a.appendChild(mail);
+        if(r.status!=='contacted'){var c=el('button','btn ghost small','Mark contacted');c.type='button';c.onclick=function(){setVol(r.id,'contacted')};a.appendChild(c)}
+        if(r.status!=='archived'){var ar=el('button','btn ghost small','Archive');ar.type='button';ar.onclick=function(){setVol(r.id,'archived')};a.appendChild(ar)}
+        else{var un=el('button','btn ghost small','Move back');un.type='button';un.onclick=function(){setVol(r.id,'new')};a.appendChild(un)}
+        var del=el('button','btn danger small','Delete');del.type='button';
+        del.onclick=function(){if(confirm('Delete '+r.name+' for good?'))api('/api/admin/volunteers/'+r.id,{method:'DELETE'}).then(loadU).catch(function(e){alert(e.message)})};
+        a.appendChild(del);it.appendChild(a);box.appendChild(it);
+      });
+    }).catch(function(e){if(e.message!=='auth')$('listU').textContent=e.message});
   }
   $('tabT').addEventListener('click',function(){tab('t')});
   $('tabV').addEventListener('click',function(){tab('v')});
